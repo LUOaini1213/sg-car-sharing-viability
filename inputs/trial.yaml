@@ -1,0 +1,48 @@
+# Trial-siting screen. Indicators are computed from the public tables in data/ (see
+# data/provenance.json). Weights are the author's judgement and are stress-tested.
+indicators:
+  transit_commute_share: "Share of employed residents commuting by bus and/or rail (GHS 2025)"
+  car_commute_share: "Share of employed residents commuting by car only (GHS 2025) - proxy for car ownership"
+  large_household_share: "Share of resident households with five or more persons (GHS 2025)"
+  households: "Resident households (GHS 2025)"
+  rail_station_density: "MRT/LRT stations per square km"
+  bus_stop_density: "Bus stops per square km"
+  hdb_car_parks_per_1000_households: "HDB car parks per thousand households (places to site shared cars)"
+presets:
+  balanced:
+    label: "Balanced (equal weights)"
+    weights: {transit_commute_share: 1, car_commute_share: 1, large_household_share: 1, households: 1, rail_station_density: 1, bus_stop_density: 1, hdb_car_parks_per_1000_households: 1}
+  adoption_led:
+    label: "Adoption-led (transit-reliant households first)"
+    weights: {transit_commute_share: 6, car_commute_share: 0, large_household_share: 2, households: 3, rail_station_density: 4, bus_stop_density: 2, hdb_car_parks_per_1000_households: 3}
+  ownership_reduction_led:
+    label: "Ownership-reduction-led (car-commuting areas first)"
+    weights: {transit_commute_share: 0, car_commute_share: 7, large_household_share: 2, households: 3, rail_station_density: 4, bus_stop_density: 2, hdb_car_parks_per_1000_households: 2}
+  large_family_led:
+    label: "Large-family-led (transport-grant idea)"
+    weights: {transit_commute_share: 2, car_commute_share: 0, large_household_share: 8, households: 3, rail_station_density: 2, bus_stop_density: 2, hdb_car_parks_per_1000_households: 3}
+normalisation: rank          # rank (percentile, robust to outliers) or minmax
+small_sample_households: 10000   # areas below this are flagged: GHS estimates are rounded to 100
+top_n: 5
+sensitivity:
+  draws: 5000
+  seed: 20261114
+# Gazetted car-lite precincts (LTA circular, source L9) and the planning area each sits in.
+# The planning-area mapping is the author's own reading of the map, not from a cited source.
+car_lite_precincts:
+  "Kampong Bugis": Kallang
+  "Tanjong Rhu": Kallang
+  "Marina South": Marina South
+  "Jurong Lake District": Jurong East
+  "Bayshore": Bedok
+  "Woodlands North": Woodlands
+  "Woodlands Central": Woodlands
+  "Jurong Innovation District": Jurong West
+  "one-north": Queenstown
+  "Ulu Pandan": Queenstown
+  "Punggol Digital District": Punggol
+  "Springleaf": Yishun
+  "Tengah": Tengah
+  "Mount Pleasant": Novena
+  "Pearl's Hill": Outram
+  "Greater Southern Waterfront": Bukit Merah

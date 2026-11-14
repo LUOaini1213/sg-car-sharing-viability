@@ -1,0 +1,51 @@
+{
+  "ghs2025_mode_to_work": {
+    "publisher": "Singapore Department of Statistics",
+    "table_id": "C020139",
+    "title": "Employed Residents Aged 15 Years and Over by Planning Area of Residence and Usual Mode of Transport to Work",
+    "survey": "General Household Survey 2025",
+    "data_last_updated": "30/06/2026",
+    "url": "https://tablebuilder.singstat.gov.sg/table/CT/C020139"
+  },
+  "ghs2025_household_size": {
+    "publisher": "Singapore Department of Statistics",
+    "table_id": "C020144",
+    "title": "Resident Households by Planning Area of Residence and Household Size",
+    "survey": "General Household Survey 2025",
+    "data_last_updated": "30/06/2026",
+    "url": "https://tablebuilder.singstat.gov.sg/table/CT/C020144"
+  },
+  "pa2019": {
+    "publisher": "Urban Redevelopment Authority",
+    "dataset_id": "d_4765db0e87b9c86336792efe8a1f7a66",
+    "title": "Master Plan 2019 Planning Area Boundary (No Sea)",
+    "data_last_updated": "2025-12-05T10:07:55+08:00",
+    "url": "https://data.gov.sg/datasets/d_4765db0e87b9c86336792efe8a1f7a66/view",
+    "raw_sha256": "f23856251b467089f788d0fff72ef5a38e753f21aa69b4352401d7ed50d380cc"
+  },
+  "busstop": {
+    "publisher": "Land Transport Authority",
+    "dataset_id": "d_3f172c6feb3f4f92a2f47d93eed2908a",
+    "title": "LTA Bus Stop",
+    "data_last_updated": "2026-10-06T10:06:44+08:00",
+    "url": "https://data.gov.sg/datasets/d_3f172c6feb3f4f92a2f47d93eed2908a/view",
+    "raw_sha256": "ea16db2e53038b2b3352b57cb008e484c253091367b45bc3564b6cc3fe8d491b"
+  },
+  "mrtexit": {
+    "publisher": "Land Transport Authority",
+    "dataset_id": "d_b39d3a0871985372d7e1637193335da5",
+    "title": "LTA MRT Station Exit (GEOJSON)",
+    "data_last_updated": "2026-10-18T10:06:43+08:00",
+    "url": "https://data.gov.sg/datasets/d_b39d3a0871985372d7e1637193335da5/view",
+    "raw_sha256": "7a57cb14cf7c621203938e944f99b41891284e5e67876c43d9f8f3ee3aa88ee6"
+  },
+  "hdbcp": {
+    "publisher": "Housing & Development Board",
+    "dataset_id": "d_23f946fa557947f93a8043bbef41dd09",
+    "title": "HDB Carpark Information",
+    "data_last_updated": "2026-10-08T11:06:29+08:00",
+    "url": "https://data.gov.sg/datasets/d_23f946fa557947f93a8043bbef41dd09/view",
+    "raw_sha256": "43b6b4563b81afb75474a7ad50824f6ea27bbbf73b963ee3449f244ea8e2e2ac"
+  },
+  "retrieved": "2026-11-14"
+}

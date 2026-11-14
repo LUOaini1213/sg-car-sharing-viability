@@ -1,0 +1,760 @@
+{
+  "inputs": {
+    "coe": {
+      "cat_a_latest": 139001,
+      "cat_a_12m_min": 102009,
+      "cat_a_12m_max": 139001
+    },
+    "parking": {
+      "tier1_surface": 80,
+      "tier1_sheltered": 110,
+      "tier2_rest_sheltered": 120,
+      "tier2_restricted_sheltered": 190
+    },
+    "fuel": {
+      "ron95_pump_price": 3.6,
+      "public_ac_charging": 0.65
+    },
+    "levers": {
+      "target_hours_per_day": [
+        4,
+        6,
+        8,
+        10
+      ],
+      "coe_relief_share": 0.5,
+      "one_way_lots_per_car_dedicated": 1.2
+    },
+    "monte_carlo_draws": 20000,
+    "parf_first_band": 0.3,
+    "parf_cap": 30000,
+    "hours_per_day": 24.0,
+    "n_assumptions": 46,
+    "n_sourced_inputs": 30
+  },
+  "modalities": {
+    "round_trip": {
+      "label": "Station-based round trip (petrol-hybrid hatchback)",
+      "vehicle": "Honda Jazz e:HEV class",
+      "base": {
+        "arf_gross": 17694.0,
+        "arf_net": 17694.0,
+        "purchase_cost": 185188.752,
+        "residual_value": 30454.3,
+        "capital_per_year": 25463.510044,
+        "road_tax_per_year": 683.077,
+        "parking_per_year": 1440.0,
+        "fixed_per_year": 35686.587044,
+        "fixed_per_day": 97.771471,
+        "revenue_per_hour_gross": 12.7,
+        "variable_cost_per_hour": 2.977,
+        "contribution_per_hour": 8.383092,
+        "breakeven_hours": 11.662937,
+        "breakeven_utilisation": 0.485956,
+        "breakeven_revenue_per_car_day": 148.119301,
+        "capital_share_of_fixed": 0.713532,
+        "coe_share_of_purchase": 0.750591,
+        "parking_share_of_fixed": 0.040351
+      },
+      "monte_carlo": {
+        "draws": 20000,
+        "breakeven_hours": {
+          "p10": 9.474544,
+          "p50": 11.576965,
+          "p90": 14.592943
+        },
+        "breakeven_utilisation": {
+          "p10": 0.394773,
+          "p50": 0.482374,
+          "p90": 0.608039
+        },
+        "breakeven_revenue_per_car_day": {
+          "p10": 131.336798,
+          "p50": 148.182368,
+          "p90": 169.629016
+        },
+        "fixed_per_day": {
+          "p10": 86.992277,
+          "p50": 95.481997,
+          "p90": 104.264395
+        },
+        "share_needing_over_24h": 0.00015,
+        "share_breaking_even_within_hours": {
+          "4": 0.0,
+          "6": 0.0,
+          "8": 0.00405,
+          "10": 0.1794
+        }
+      },
+      "levers": [
+        {
+          "id": "base",
+          "label": "Base case",
+          "fixed_per_day": 97.771471,
+          "breakeven_hours": 11.662937,
+          "breakeven_utilisation": 0.485956,
+          "change_in_hours": 0.0
+        },
+        {
+          "id": "park_tier1_sheltered",
+          "label": "Season parking at the resident Tier 1 sheltered rate",
+          "fixed_per_day": 97.442704,
+          "breakeven_hours": 11.623719,
+          "breakeven_utilisation": 0.484322,
+          "change_in_hours": -0.039218
+        },
+        {
+          "id": "park_tier1_surface",
+          "label": "Season parking at the resident Tier 1 surface rate",
+          "fixed_per_day": 96.456403,
+          "breakeven_hours": 11.506066,
+          "breakeven_utilisation": 0.479419,
+          "change_in_hours": -0.156872
+        },
+        {
+          "id": "park_restricted",
+          "label": "Season parking at the Tier 2 restricted-zone sheltered rate",
+          "fixed_per_day": 100.072841,
+          "breakeven_hours": 11.937462,
+          "breakeven_utilisation": 0.497394,
+          "change_in_hours": 0.274525
+        },
+        {
+          "id": "park_free",
+          "label": "Dedicated lots provided free of charge",
+          "fixed_per_day": 93.826266,
+          "breakeven_hours": 11.192322,
+          "breakeven_utilisation": 0.466347,
+          "change_in_hours": -0.470615
+        },
+        {
+          "id": "coe_12m_min",
+          "label": "COE at its 12-month low",
+          "fixed_per_day": 84.213402,
+          "breakeven_hours": 10.045626,
+          "breakeven_utilisation": 0.418568,
+          "change_in_hours": -1.617311
+        },
+        {
+          "id": "coe_relief",
+          "label": "Hypothetical: half the COE premium rebated for shared cars",
+          "fixed_per_day": 72.298595,
+          "breakeven_hours": 8.624335,
+          "breakeven_utilisation": 0.359347,
+          "change_in_hours": -3.038602
+        },
+        {
+          "id": "hold_10y",
+          "label": "Keep each car for the full ten-year COE",
+          "fixed_per_day": 93.522,
+          "breakeven_hours": 11.156027,
+          "breakeven_utilisation": 0.464834,
+          "change_in_hours": -0.50691
+        }
+      ],
+      "lever_by_id": {
+        "base": {
+          "id": "base",
+          "label": "Base case",
+          "fixed_per_day": 97.771471,
+          "breakeven_hours": 11.662937,
+          "breakeven_utilisation": 0.485956,
+          "change_in_hours": 0.0
+        },
+        "park_tier1_sheltered": {
+          "id": "park_tier1_sheltered",
+          "label": "Season parking at the resident Tier 1 sheltered rate",
+          "fixed_per_day": 97.442704,
+          "breakeven_hours": 11.623719,
+          "breakeven_utilisation": 0.484322,
+          "change_in_hours": -0.039218
+        },
+        "park_tier1_surface": {
+          "id": "park_tier1_surface",
+          "label": "Season parking at the resident Tier 1 surface rate",
+          "fixed_per_day": 96.456403,
+          "breakeven_hours": 11.506066,
+          "breakeven_utilisation": 0.479419,
+          "change_in_hours": -0.156872
+        },
+        "park_restricted": {
+          "id": "park_restricted",
+          "label": "Season parking at the Tier 2 restricted-zone sheltered rate",
+          "fixed_per_day": 100.072841,
+          "breakeven_hours": 11.937462,
+          "breakeven_utilisation": 0.497394,
+          "change_in_hours": 0.274525
+        },
+        "park_free": {
+          "id": "park_free",
+          "label": "Dedicated lots provided free of charge",
+          "fixed_per_day": 93.826266,
+          "breakeven_hours": 11.192322,
+          "breakeven_utilisation": 0.466347,
+          "change_in_hours": -0.470615
+        },
+        "coe_12m_min": {
+          "id": "coe_12m_min",
+          "label": "COE at its 12-month low",
+          "fixed_per_day": 84.213402,
+          "breakeven_hours": 10.045626,
+          "breakeven_utilisation": 0.418568,
+          "change_in_hours": -1.617311
+        },
+        "coe_relief": {
+          "id": "coe_relief",
+          "label": "Hypothetical: half the COE premium rebated for shared cars",
+          "fixed_per_day": 72.298595,
+          "breakeven_hours": 8.624335,
+          "breakeven_utilisation": 0.359347,
+          "change_in_hours": -3.038602
+        },
+        "hold_10y": {
+          "id": "hold_10y",
+          "label": "Keep each car for the full ten-year COE",
+          "fixed_per_day": 93.522,
+          "breakeven_hours": 11.156027,
+          "breakeven_utilisation": 0.464834,
+          "change_in_hours": -0.50691
+        }
+      },
+      "subsidy_per_car_year_at_hours": {
+        "4": 23447.273099,
+        "6": 17327.616127,
+        "8": 11207.959154,
+        "10": 5088.302182
+      },
+      "tornado": [
+        {
+          "param": "price_per_hour",
+          "low_value": 5.0,
+          "high_value": 11.0,
+          "hours_at_low": 17.154077,
+          "hours_at_high": 8.834842,
+          "swing": 8.319235
+        },
+        {
+          "param": "km_per_rented_hour",
+          "low_value": 6.0,
+          "high_value": 15.0,
+          "hours_at_low": 12.865379,
+          "hours_at_high": 10.442901,
+          "swing": 2.422477
+        },
+        {
+          "param": "cleaning_per_booking",
+          "low_value": 2.0,
+          "high_value": 8.0,
+          "hours_at_low": 11.006469,
+          "hours_at_high": 13.242619,
+          "swing": 2.23615
+        },
+        {
+          "param": "hold_years",
+          "low_value": 5.0,
+          "high_value": 10.0,
+          "hours_at_low": 12.895665,
+          "hours_at_high": 11.156027,
+          "swing": 1.739637
+        },
+        {
+          "param": "overhead_per_year",
+          "low_value": 2000.0,
+          "high_value": 7000.0,
+          "hours_at_low": 11.009306,
+          "hours_at_high": 12.643384,
+          "swing": 1.634079
+        },
+        {
+          "param": "coe",
+          "low_value": 102009.0,
+          "high_value": 139001.0,
+          "hours_at_low": 10.045626,
+          "hours_at_high": 11.662937,
+          "swing": 1.617311
+        },
+        {
+          "param": "avg_booking_hours",
+          "low_value": 2.0,
+          "high_value": 8.0,
+          "hours_at_low": 12.778179,
+          "hours_at_high": 11.175265,
+          "swing": 1.602914
+        },
+        {
+          "param": "finance_rate",
+          "low_value": 0.035,
+          "high_value": 0.07,
+          "hours_at_low": 11.046118,
+          "hours_at_high": 12.506554,
+          "swing": 1.460436
+        },
+        {
+          "param": "insurance_per_year",
+          "low_value": 2000.0,
+          "high_value": 6000.0,
+          "hours_at_low": 11.172714,
+          "hours_at_high": 12.479976,
+          "swing": 1.307263
+        },
+        {
+          "param": "maintenance_per_km",
+          "low_value": 0.04,
+          "high_value": 0.1,
+          "hours_at_low": 11.391172,
+          "hours_at_high": 12.247319,
+          "swing": 0.856147
+        },
+        {
+          "param": "energy_per_100km",
+          "low_value": 3.8,
+          "high_value": 5.5,
+          "hours_at_low": 11.372357,
+          "hours_at_high": 12.104787,
+          "swing": 0.732429
+        },
+        {
+          "param": "dealer_margin",
+          "low_value": 0.0,
+          "high_value": 12000.0,
+          "hours_at_low": 11.410109,
+          "hours_at_high": 12.016896,
+          "swing": 0.606786
+        },
+        {
+          "param": "energy_discount",
+          "low_value": 0.05,
+          "high_value": 0.25,
+          "hours_at_low": 11.89276,
+          "hours_at_high": 11.441828,
+          "swing": 0.450932
+        },
+        {
+          "param": "parking_per_lot_month",
+          "low_value": 80.0,
+          "high_value": 190.0,
+          "hours_at_low": 11.506066,
+          "hours_at_high": 11.937462,
+          "swing": 0.431397
+        },
+        {
+          "param": "payment_fee_rate",
+          "low_value": 0.015,
+          "high_value": 0.035,
+          "hours_at_low": 11.50306,
+          "hours_at_high": 11.827321,
+          "swing": 0.324261
+        },
+        {
+          "param": "tech_per_year",
+          "low_value": 300.0,
+          "high_value": 1200.0,
+          "hours_at_low": 11.564892,
+          "hours_at_high": 11.859026,
+          "swing": 0.294134
+        }
+      ]
+    },
+    "one_way": {
+      "label": "One-way station-based (electric crossover)",
+      "vehicle": "BYD Atto 3 class",
+      "base": {
+        "arf_gross": 28688.4,
+        "arf_net": 0.0,
+        "purchase_cost": 178628.448,
+        "residual_value": 27800.2,
+        "capital_per_year": 24726.430077,
+        "road_tax_per_year": 1501.55,
+        "parking_per_year": 2880.0,
+        "fixed_per_year": 38007.980077,
+        "fixed_per_day": 104.131452,
+        "revenue_per_hour_gross": 30.45,
+        "variable_cost_per_hour": 9.9,
+        "contribution_per_hour": 17.337385,
+        "breakeven_hours": 6.00618,
+        "breakeven_utilisation": 0.250257,
+        "breakeven_revenue_per_car_day": 182.888173,
+        "capital_share_of_fixed": 0.650559,
+        "coe_share_of_purchase": 0.778157,
+        "parking_share_of_fixed": 0.075774
+      },
+      "monte_carlo": {
+        "draws": 20000,
+        "breakeven_hours": {
+          "p10": 5.019733,
+          "p50": 6.230705,
+          "p90": 8.700672
+        },
+        "breakeven_utilisation": {
+          "p10": 0.209156,
+          "p50": 0.259613,
+          "p90": 0.362528
+        },
+        "breakeven_revenue_per_car_day": {
+          "p10": 152.755672,
+          "p50": 188.893928,
+          "p90": 263.43031
+        },
+        "fixed_per_day": {
+          "p10": 93.666046,
+          "p50": 102.666504,
+          "p90": 111.864578
+        },
+        "share_needing_over_24h": 0.00095,
+        "share_breaking_even_within_hours": {
+          "4": 0.00095,
+          "6": 0.4241,
+          "8": 0.8427,
+          "10": 0.9546
+        }
+      },
+      "levers": [
+        {
+          "id": "base",
+          "label": "Base case",
+          "fixed_per_day": 104.131452,
+          "breakeven_hours": 6.00618,
+          "breakeven_utilisation": 0.250257,
+          "change_in_hours": 0.0
+        },
+        {
+          "id": "park_tier1_sheltered",
+          "label": "Season parking at the resident Tier 1 sheltered rate",
+          "fixed_per_day": 103.473918,
+          "breakeven_hours": 5.968254,
+          "breakeven_utilisation": 0.248677,
+          "change_in_hours": -0.037926
+        },
+        {
+          "id": "park_tier1_surface",
+          "label": "Season parking at the resident Tier 1 surface rate",
+          "fixed_per_day": 101.501315,
+          "breakeven_hours": 5.854477,
+          "breakeven_utilisation": 0.243937,
+          "change_in_hours": -0.151703
+        },
+        {
+          "id": "park_restricted",
+          "label": "Season parking at the Tier 2 restricted-zone sheltered rate",
+          "fixed_per_day": 108.734192,
+          "breakeven_hours": 6.27166,
+          "breakeven_utilisation": 0.261319,
+          "change_in_hours": 0.265481
+        },
+        {
+          "id": "park_free",
+          "label": "Dedicated lots provided free of charge",
+          "fixed_per_day": 96.241041,
+          "breakeven_hours": 5.55107,
+          "breakeven_utilisation": 0.231295,
+          "change_in_hours": -0.45511
+        },
+        {
+          "id": "coe_12m_min",
+          "label": "COE at its 12-month low",
+          "fixed_per_day": 90.573383,
+          "breakeven_hours": 5.224166,
+          "breakeven_utilisation": 0.217674,
+          "change_in_hours": -0.782014
+        },
+        {
+          "id": "coe_relief",
+          "label": "Hypothetical: half the COE premium rebated for shared cars",
+          "fixed_per_day": 78.658576,
+          "breakeven_hours": 4.536934,
+          "breakeven_utilisation": 0.189039,
+          "change_in_hours": -1.469246
+        },
+        {
+          "id": "hold_10y",
+          "label": "Keep each car for the full ten-year COE",
+          "fixed_per_day": 99.766442,
+          "breakeven_hours": 5.754411,
+          "breakeven_utilisation": 0.239767,
+          "change_in_hours": -0.251769
+        },
+        {
+          "id": "lots_dedicated",
+          "label": "Dedicated lots cut spare lots per car",
+          "fixed_per_day": 100.975288,
+          "breakeven_hours": 5.824136,
+          "breakeven_utilisation": 0.242672,
+          "change_in_hours": -0.182044
+        },
+        {
+          "id": "rebates_2027",
+          "label": "Registered in 2027: smaller VES rebate, EEAI ended",
+          "fixed_per_day": 107.440508,
+          "breakeven_hours": 6.197042,
+          "breakeven_utilisation": 0.25821,
+          "change_in_hours": 0.190862
+        }
+      ],
+      "lever_by_id": {
+        "base": {
+          "id": "base",
+          "label": "Base case",
+          "fixed_per_day": 104.131452,
+          "breakeven_hours": 6.00618,
+          "breakeven_utilisation": 0.250257,
+          "change_in_hours": 0.0
+        },
+        "park_tier1_sheltered": {
+          "id": "park_tier1_sheltered",
+          "label": "Season parking at the resident Tier 1 sheltered rate",
+          "fixed_per_day": 103.473918,
+          "breakeven_hours": 5.968254,
+          "breakeven_utilisation": 0.248677,
+          "change_in_hours": -0.037926
+        },
+        "park_tier1_surface": {
+          "id": "park_tier1_surface",
+          "label": "Season parking at the resident Tier 1 surface rate",
+          "fixed_per_day": 101.501315,
+          "breakeven_hours": 5.854477,
+          "breakeven_utilisation": 0.243937,
+          "change_in_hours": -0.151703
+        },
+        "park_restricted": {
+          "id": "park_restricted",
+          "label": "Season parking at the Tier 2 restricted-zone sheltered rate",
+          "fixed_per_day": 108.734192,
+          "breakeven_hours": 6.27166,
+          "breakeven_utilisation": 0.261319,
+          "change_in_hours": 0.265481
+        },
+        "park_free": {
+          "id": "park_free",
+          "label": "Dedicated lots provided free of charge",
+          "fixed_per_day": 96.241041,
+          "breakeven_hours": 5.55107,
+          "breakeven_utilisation": 0.231295,
+          "change_in_hours": -0.45511
+        },
+        "coe_12m_min": {
+          "id": "coe_12m_min",
+          "label": "COE at its 12-month low",
+          "fixed_per_day": 90.573383,
+          "breakeven_hours": 5.224166,
+          "breakeven_utilisation": 0.217674,
+          "change_in_hours": -0.782014
+        },
+        "coe_relief": {
+          "id": "coe_relief",
+          "label": "Hypothetical: half the COE premium rebated for shared cars",
+          "fixed_per_day": 78.658576,
+          "breakeven_hours": 4.536934,
+          "breakeven_utilisation": 0.189039,
+          "change_in_hours": -1.469246
+        },
+        "hold_10y": {
+          "id": "hold_10y",
+          "label": "Keep each car for the full ten-year COE",
+          "fixed_per_day": 99.766442,
+          "breakeven_hours": 5.754411,
+          "breakeven_utilisation": 0.239767,
+          "change_in_hours": -0.251769
+        },
+        "lots_dedicated": {
+          "id": "lots_dedicated",
+          "label": "Dedicated lots cut spare lots per car",
+          "fixed_per_day": 100.975288,
+          "breakeven_hours": 5.824136,
+          "breakeven_utilisation": 0.242672,
+          "change_in_hours": -0.182044
+        },
+        "rebates_2027": {
+          "id": "rebates_2027",
+          "label": "Registered in 2027: smaller VES rebate, EEAI ended",
+          "fixed_per_day": 107.440508,
+          "breakeven_hours": 6.197042,
+          "breakeven_utilisation": 0.25821,
+          "change_in_hours": 0.190862
+        }
+      },
+      "subsidy_per_car_year_at_hours": {
+        "4": 12695.397508,
+        "6": 39.106224,
+        "8": 0.0,
+        "10": 0.0
+      },
+      "tornado": [
+        {
+          "param": "relocation_per_booking",
+          "low_value": 0.0,
+          "high_value": 8.0,
+          "hours_at_low": 4.661757,
+          "hours_at_high": 11.564955,
+          "swing": 6.903198
+        },
+        {
+          "param": "avg_booking_hours",
+          "low_value": 0.4,
+          "high_value": 1.0,
+          "hours_at_low": 7.269037,
+          "hours_at_high": 5.273275,
+          "swing": 1.995762
+        },
+        {
+          "param": "cleaning_per_booking",
+          "low_value": 0.5,
+          "high_value": 3.0,
+          "hours_at_low": 5.479434,
+          "hours_at_high": 7.018181,
+          "swing": 1.538747
+        },
+        {
+          "param": "price_per_hour",
+          "low_value": 26.4,
+          "high_value": 31.2,
+          "hours_at_low": 6.854994,
+          "hours_at_high": 5.344412,
+          "swing": 1.510583
+        },
+        {
+          "param": "hold_years",
+          "low_value": 5.0,
+          "high_value": 10.0,
+          "hours_at_low": 6.631071,
+          "hours_at_high": 5.754411,
+          "swing": 0.87666
+        },
+        {
+          "param": "overhead_per_year",
+          "low_value": 2000.0,
+          "high_value": 7000.0,
+          "hours_at_low": 5.690131,
+          "hours_at_high": 6.480252,
+          "swing": 0.790121
+        },
+        {
+          "param": "coe",
+          "low_value": 102009.0,
+          "high_value": 139001.0,
+          "hours_at_low": 5.224166,
+          "hours_at_high": 6.00618,
+          "swing": 0.782014
+        },
+        {
+          "param": "insurance_per_year",
+          "low_value": 2500.0,
+          "high_value": 7000.0,
+          "hours_at_low": 5.769143,
+          "hours_at_high": 6.480252,
+          "swing": 0.711109
+        },
+        {
+          "param": "finance_rate",
+          "low_value": 0.035,
+          "high_value": 0.07,
+          "hours_at_low": 5.719929,
+          "hours_at_high": 6.397835,
+          "swing": 0.677906
+        },
+        {
+          "param": "km_per_rented_hour",
+          "low_value": 12.0,
+          "high_value": 28.0,
+          "hours_at_low": 5.691056,
+          "hours_at_high": 6.358246,
+          "swing": 0.66719
+        },
+        {
+          "param": "energy_price",
+          "low_value": 0.31,
+          "high_value": 0.75,
+          "hours_at_low": 5.802687,
+          "hours_at_high": 6.29673,
+          "swing": 0.494043
+        },
+        {
+          "param": "parking_per_lot_month",
+          "low_value": 80.0,
+          "high_value": 190.0,
+          "hours_at_low": 5.854477,
+          "hours_at_high": 6.27166,
+          "swing": 0.417184
+        },
+        {
+          "param": "lots_per_car",
+          "low_value": 1.2,
+          "high_value": 3.0,
+          "hours_at_low": 5.824136,
+          "hours_at_high": 6.233735,
+          "swing": 0.409599
+        },
+        {
+          "param": "dealer_margin",
+          "low_value": 0.0,
+          "high_value": 12000.0,
+          "hours_at_low": 5.883931,
+          "hours_at_high": 6.177328,
+          "swing": 0.293397
+        },
+        {
+          "param": "maintenance_per_km",
+          "low_value": 0.03,
+          "high_value": 0.07,
+          "hours_at_low": 5.937684,
+          "hours_at_high": 6.221489,
+          "swing": 0.283805
+        },
+        {
+          "param": "payment_fee_rate",
+          "low_value": 0.015,
+          "high_value": 0.035,
+          "hours_at_low": 5.910937,
+          "hours_at_high": 6.104542,
+          "swing": 0.193606
+        },
+        {
+          "param": "energy_per_100km",
+          "low_value": 14.0,
+          "high_value": 19.0,
+          "hours_at_low": 5.937684,
+          "hours_at_high": 6.111939,
+          "swing": 0.174255
+        },
+        {
+          "param": "tech_per_year",
+          "low_value": 500.0,
+          "high_value": 1500.0,
+          "hours_at_low": 5.94297,
+          "hours_at_high": 6.100994,
+          "swing": 0.158024
+        }
+      ]
+    }
+  },
+  "p2p": {
+    "label": "Peer-to-peer (owner's view, same hatchback)",
+    "base": {
+      "owner_net_per_rented_day": 46.25,
+      "standing_cost_per_month": 308.58975,
+      "full_cost_per_month": 2062.460238,
+      "days_to_cover_standing": 6.672211,
+      "days_to_cover_full": 44.593735,
+      "weekend_rule_cap_days_per_month": 9.583333,
+      "share_of_full_cost_at_cap": 0.214903,
+      "platform_take_per_rented_day": 18.75,
+      "ownership_capital_per_year": 21046.445852
+    },
+    "monte_carlo": {
+      "days_to_cover_standing": {
+        "p10": 5.849568,
+        "p50": 7.01431,
+        "p90": 8.610647
+      },
+      "days_to_cover_full": {
+        "p10": 35.488062,
+        "p50": 42.520453,
+        "p90": 51.842652
+      },
+      "share_of_full_cost_at_cap": {
+        "p10": 0.184854,
+        "p50": 0.225382,
+        "p90": 0.270044
+      }
+    }
+  }
+}

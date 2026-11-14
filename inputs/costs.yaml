@@ -1,0 +1,110 @@
+# Unit-economics inputs, SGD. kind: source = published figure (source id in sources.yaml);
+# kind: assumption = the author's scenario value, swept low..high in the Monte Carlo
+# (triangular low/base/high). Nothing here is operator data.
+tax:
+  registration_fee: {value: 350, kind: source, source: L2}
+  excise_duty_rate: {value: 0.20, kind: source, source: L2}
+  gst_rate: {value: 0.09, kind: source, source: L4}
+  # ARF marginal tiers on OMV: [upper bound of band, rate]; last band is open-ended.
+  arf_tiers: {value: [[20000, 1.00], [40000, 1.40], [60000, 1.90], [80000, 2.50], [null, 3.20]], kind: source, source: L2}
+  # PARF rebate (COEs from the second Feb 2026 exercise): [maximum age in years, share of ARF paid].
+  parf_schedule: {value: [[5, 0.30], [6, 0.25], [7, 0.20], [8, 0.15], [9, 0.10], [10, 0.05]], kind: source, source: L3}
+  parf_cap: {value: 30000, kind: source, source: L3}
+  coe_term_months: {value: 120, kind: source, source: L5}
+  road_tax_multiplier: {value: 0.782, kind: source, source: L2}
+  ev_road_tax_flat_6m: {value: 350, kind: source, source: L2}
+  eeai_rate: {value: 0.45, kind: source, source: L2}
+  eeai_cap_2026: {value: 7500, kind: source, source: L2}
+  ves_a_rebate_2026: {value: 22500, kind: source, source: L2}
+  ves_a_rebate_2027: {value: 20000, kind: source, source: L2}
+coe:
+  cat_a_latest: {value: 139001, kind: source, source: L1, note: "First November 2026 exercise (closed 4 Nov 2026), a record"}
+  cat_a_12m_min: {value: 102009, kind: source, source: L1, note: "First January 2026 exercise"}
+  cat_a_12m_max: {value: 139001, kind: source, source: L1}
+parking:
+  # HDB season parking, per month, as reproduced in source O4 (HDB's own page shows no amounts).
+  tier1_surface: {value: 80, kind: source, source: O4}
+  tier1_sheltered: {value: 110, kind: source, source: O4}
+  tier2_rest_sheltered: {value: 120, kind: source, source: O4}
+  tier2_restricted_sheltered: {value: 190, kind: source, source: O4}
+fuel:
+  ron95_pump_price: {value: 3.60, kind: source, source: O5, note: "Per litre before discounts, 10 Nov 2026"}
+  public_ac_charging: {value: 0.65, kind: source, source: N8, note: "Per kWh, one public AC network, Sep 2026"}
+
+modalities:
+  round_trip:
+    label: "Station-based round trip (petrol-hybrid hatchback)"
+    powertrain: petrol
+    vehicle: "Honda Jazz e:HEV class"
+    omv: {base: 17694, kind: source, source: L4, note: "Average OMV, cars registered Oct 2026"}
+    engine_cc: {base: 1498, kind: assumption, note: "Manufacturer specification, not re-verified"}
+    ves_rebate: {base: 0, kind: source, source: L4, note: "VES band B"}
+    eeai: false
+    price_per_hour: {low: 5, base: 8, high: 11, kind: assumption, note: "Average realised hourly price incl. GST; inside GetGo's published 3-14 range (O1)"}
+    price_per_km: {base: 0.44, kind: source, source: O1}
+    platform_fee_per_booking: {base: 1.20, kind: source, source: O2}
+    km_per_rented_hour: {low: 6, base: 10, high: 15, kind: assumption}
+    avg_booking_hours: {low: 2, base: 4, high: 8, kind: assumption}
+    energy_per_100km: {low: 3.8, base: 4.5, high: 5.5, kind: assumption, note: "Litres per 100 km"}
+    energy_discount: {low: 0.05, base: 0.15, high: 0.25, kind: assumption, note: "Fleet discount off pump price"}
+    maintenance_per_km: {low: 0.04, base: 0.06, high: 0.10, kind: assumption}
+    cleaning_per_booking: {low: 2, base: 4, high: 8, kind: assumption}
+    relocation_per_booking: {base: 0, kind: assumption}
+    payment_fee_rate: {low: 0.015, base: 0.025, high: 0.035, kind: assumption}
+    lots_per_car: {base: 1.0, kind: assumption}
+    parking_per_lot_month: {low: 80, base: 120, high: 190, kind: assumption, note: "Assumes operators pay HDB Tier 2 sheltered (O4); the real operator rate was not found"}
+    insurance_per_year: {low: 2000, base: 3500, high: 6000, kind: assumption}
+    tech_per_year: {low: 300, base: 600, high: 1200, kind: assumption, note: "Telematics and app, per car"}
+    overhead_per_year: {low: 2000, base: 4000, high: 7000, kind: assumption, note: "Staff, support and marketing, per car"}
+    dealer_margin: {low: 0, base: 5000, high: 12000, kind: assumption}
+    hold_years: {low: 5, base: 8, high: 10, kind: assumption}
+    finance_rate: {low: 0.035, base: 0.05, high: 0.07, kind: assumption}
+  one_way:
+    label: "One-way station-based (electric crossover)"
+    powertrain: ev
+    vehicle: "BYD Atto 3 class"
+    omv: {base: 26206, kind: source, source: L4, note: "Average OMV, cars registered Oct 2026"}
+    power_kw: {base: 100, kind: source, source: L4}
+    ves_rebate: {base: 22500, kind: source, source: L2, note: "VES band A, 2026"}
+    eeai: true
+    price_per_hour: {low: 26.4, base: 28.8, high: 31.2, kind: assumption, note: "0.44-0.52 per minute beta rates (N2), mid-point as base; post-launch rates not verified"}
+    price_per_km: {base: 0, kind: assumption, note: "Typical trips fall inside the included distance"}
+    platform_fee_per_booking: {base: 0.99, kind: assumption, note: "Seen in a search snippet only"}
+    km_per_rented_hour: {low: 12, base: 20, high: 28, kind: assumption}
+    avg_booking_hours: {low: 0.4, base: 0.6, high: 1.0, kind: assumption}
+    energy_per_100km: {low: 14, base: 16, high: 19, kind: assumption, note: "kWh per 100 km"}
+    energy_price: {low: 0.31, base: 0.50, high: 0.75, kind: assumption, note: "Per kWh; operators' own charger cost not found, public AC is 0.65 (N8)"}
+    energy_discount: {base: 0, kind: assumption}
+    maintenance_per_km: {low: 0.03, base: 0.04, high: 0.07, kind: assumption}
+    cleaning_per_booking: {low: 0.5, base: 1.5, high: 3, kind: assumption}
+    relocation_per_booking: {low: 0, base: 3, high: 8, kind: assumption, note: "Staff rebalancing between stations"}
+    payment_fee_rate: {low: 0.015, base: 0.025, high: 0.035, kind: assumption}
+    lots_per_car: {low: 1.2, base: 2.0, high: 3.0, kind: assumption, note: "One-way needs spare lots at destinations"}
+    parking_per_lot_month: {low: 80, base: 120, high: 190, kind: assumption, note: "As for round trip"}
+    insurance_per_year: {low: 2500, base: 4000, high: 7000, kind: assumption}
+    tech_per_year: {low: 500, base: 900, high: 1500, kind: assumption}
+    overhead_per_year: {low: 2000, base: 4000, high: 7000, kind: assumption}
+    dealer_margin: {low: 0, base: 5000, high: 12000, kind: assumption}
+    hold_years: {low: 5, base: 8, high: 10, kind: assumption}
+    finance_rate: {low: 0.035, base: 0.05, high: 0.07, kind: assumption}
+
+# Peer-to-peer is modelled from the car owner's side: the platform owns no cars.
+p2p:
+  label: "Peer-to-peer (owner's view, same hatchback)"
+  day_price: {low: 63, base: 75, high: 89, kind: assumption, note: "Range of sample day prices on the platform homepage (O8)"}
+  commission_rate: {low: 0.15, base: 0.25, high: 0.35, kind: assumption, note: "Platform's share; not published"}
+  incremental_cost_per_rented_day: {low: 5, base: 10, high: 20, kind: assumption, note: "Extra wear, cleaning, handover"}
+  owner_insurance_per_year: {low: 1200, base: 1700, high: 2500, kind: assumption}
+  owner_parking_per_month: {base: 110, kind: source, source: O4, note: "HDB Tier 1 sheltered"}
+  owner_hold_years: {base: 10, kind: assumption}
+  owner_finance_rate: {low: 0.02, base: 0.03, high: 0.05, kind: assumption}
+  weekend_days_per_year: {base: 104, kind: assumption}
+  public_holidays_per_year: {base: 11, kind: assumption, note: "Gazetted public holidays; overlap with weekends ignored"}
+
+levers:
+  target_hours_per_day: [4, 6, 8, 10]
+  coe_relief_share: 0.5        # hypothetical option: half of the COE premium rebated for shared cars
+  one_way_lots_per_car_dedicated: 1.2
+monte_carlo:
+  draws: 20000
+  seed: 20261114

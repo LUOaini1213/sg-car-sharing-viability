@@ -1,0 +1,161 @@
+# Every public source used. accessed = date the page was opened for this study.
+# status: read = the figure was read in the fetched page/PDF text; snippet = seen only in a
+# search-result summary (the page itself blocked or was not opened) - treated as unverified.
+accessed: "2026-11-14"
+sources:
+  L1:
+    title: "LTA, COE bidding results 2025-2026 (PDF stamped 05/11/2026)"
+    url: "https://www.lta.gov.sg/content/dam/ltagov/who_we_are/statistics_and_publications/statistics/pdf/M11-COE_Results_2025_2026.pdf"
+    status: read
+  L2:
+    title: "LTA OneMotoring, Tax structure for cars (updated 30 Oct 2026)"
+    url: "https://onemotoring.lta.gov.sg/content/onemotoring/home/buying/upfront-vehicle-costs/tax-structure.html"
+    status: read
+  L3:
+    title: "LTA, Revision of PARF rebate schedule and cap (news release, 12 Feb 2026)"
+    url: "https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/2/news-releases/revision-parf-rebate-schedule-cap.html"
+    status: read
+  L4:
+    title: "LTA, Cost for cars registered in Oct 2026 (average OMV, ARF, rebates by model)"
+    url: "https://www.lta.gov.sg/content/dam/ltagov/who_we_are/statistics_and_publications/statistics/pdf/M032-Car_Cost_Update.pdf"
+    status: read
+  L5:
+    title: "LTA OneMotoring, Rebates (COE rebate pro-rated to time remaining on the COE)"
+    url: "https://onemotoring.lta.gov.sg/content/onemotoring/home/buying/rebates.html"
+    status: snippet
+  L6:
+    title: "LTA, Extension of VES and EEAI (news release, 8 Sep 2025)"
+    url: "https://www.lta.gov.sg/content/ltagov/en/newsroom/2025/9/news-releases/extension_of_ves_and_eeai_to_support_vehicle_electrification.html"
+    status: read
+  L7:
+    title: "CASE and LTA launch accreditation scheme for the car-sharing industry (LTA news release, 1 Apr 2026) and annex"
+    url: "https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/4/news-releases/case-lta-launch-accreditation-scheme-car-sharing-industry.html"
+    status: read
+  L8:
+    title: "LTA OneMotoring, Car sharing (updated 16 Apr 2026)"
+    url: "https://onemotoring.lta.gov.sg/content/onemotoring/home/driving/car-sharing.html"
+    status: read
+  L9:
+    title: "LTA circular LTA/DBC/F20.033.005, new car-lite areas (4 Oct 2022), copy hosted by SISV"
+    url: "https://www.sisv.org.sg/admin/efinder/files/doc/sisv/circulars/NewFolder/Final%20Circular%20for%20Announcement%20of%20new%20Car-Lite%20Areas_04Oct2022.pdf"
+    status: read
+  M1:
+    title: "MOT written reply, type and fleet size of car-sharing operators (7 Nov 2022)"
+    url: "https://www.mot.gov.sg/news-resources/newsroom/written-reply-to-parliamentary-question-on-type-and-fleet-size-of-car-sharing-operators-in-last-five-years/"
+    status: read
+  M2:
+    title: "MOT reply, safeguards against exploitative excess arrangements in car rental and car-sharing (24 Feb 2026)"
+    url: "https://www.mot.gov.sg/news-resources/newsroom/safeguards-against-exploitative-excess-arrangements-in-car-rental-and-car-sharing-services/"
+    status: read
+  M3:
+    title: "MOT reply, effectiveness of car-lite designations (12 Feb 2026)"
+    url: "https://www.mot.gov.sg/news-resources/newsroom/effectiveness-of-car-lite-designations-on-vehicle-ownership-and-transit-usage-since-2019-and-lessons-learnt-from-implementation-of-car-lite-measures/"
+    status: read
+  M4:
+    title: "MOT reply, affordable vehicle access for families with special needs and elderly dependants (4 Nov 2025)"
+    url: "https://www.mot.gov.sg/news-resources/newsroom/providing-affordable-vehicle-access-for-families-with-special-needs-and-elderly-dependants-in-view-of-rising-coe-prices/"
+    status: read
+  M5:
+    title: "MOT reply, mobility needs of households with three or more children (6 May 2026)"
+    url: "https://www.mot.gov.sg/news-resources/newsroom/assessing-mobility-needs-and-constraints-of-households-with-three-or-more-children/"
+    status: read
+  M6:
+    title: "Ministry reply, breakdown of complaints against car-sharing companies (7 May 2026)"
+    url: "https://www.meti.gov.sg/newsroom/written-reply-to-pq-on-breakdown-of-complaints-against-car-sharing-companies-by-company--type-of-complaint-type-and-resolution-outcomes/"
+    status: read
+  O1:
+    title: "GetGo, Pricing page (undated; footer 2024)"
+    url: "https://getgo.sg/pricing/"
+    status: read
+  O2:
+    title: "GetGo blog, Drive to Malaysia (1 Sep 2026)"
+    url: "https://www.getgo.sg/blog/drive-to-malaysia"
+    status: read
+  O3:
+    title: "GetGo blog, Introducing better collision damage waiver (25 Feb 2025)"
+    url: "https://getgo.sg/blog/introducing-better-collision-damage-waiver"
+    status: read
+  O4:
+    title: "GetGo blog, HDB season parking guide (29 Jan 2026) - reproduces HDB's tiered monthly rates"
+    url: "https://getgo.sg/blog/hdb-season-parking-in-singapore-what-you-need-to-know-before-applying-in-2024"
+    status: read
+  O5:
+    title: "GetGo blog, Petrol price guide (pump prices on 10 Nov 2026)"
+    url: "https://www.getgo.sg/blog/petrol-price-guide"
+    status: read
+  O6:
+    title: "Tribecar homepage (2026)"
+    url: "https://www.tribecar.com/"
+    status: read
+  O7:
+    title: "Tribecar help centre, accident liability under TribeShield (modified 1 Jul 2026)"
+    url: "https://help.tribecar.com/support/solutions/articles/61000310509-how-much-will-i-need-to-pay-in-the-event-of-an-accident-if-i-am-covered-by-tribeshield-"
+    status: read
+  O8:
+    title: "Drive lah homepage (2026)"
+    url: "https://www.drivelah.sg/"
+    status: read
+  O9:
+    title: "Drive lah blog, Can I rent out my personal car in Singapore (updated 22 May 2024)"
+    url: "https://www.drivelah.sg/blog/can-i-rent-out-my-personal-car-in-singapore-clbui82j5235031kmxwwj3pj2w/"
+    status: read
+  N1:
+    title: "Must Share News, Flexar official launch (May 2026)"
+    url: "https://mustsharenews.com/flexar-official-launch/"
+    status: read
+  N2:
+    title: "Mothership, Flexar beta phase from 15 Apr 2026 (beta rates)"
+    url: "https://mothership.sg/2026/04/flexar-beta-phase-testing-apr-15/"
+    status: read
+  N3:
+    title: "Vulcan Post, BlueSG relaunch as Flexar (11 Mar 2026)"
+    url: "https://vulcanpost.com/909957/bluesg-relaunch-flexar/"
+    status: read
+  N4:
+    title: "The Star / Straits Times, Shariot pauses rental services until further notice (1 Jan 2026)"
+    url: "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/01/01/singapore-car-sharing-service-shariot-pauses-vehicle-rental-services-until-further-notice"
+    status: read
+  N5:
+    title: "City Nomads, Car sharing in Singapore guide (23 Jun 2026) - secondary"
+    url: "https://citynomads.com/car-sharing-carpooling-singapore/"
+    status: read
+  N6:
+    title: "The Star / Straits Times, rental car numbers hit record high (30 Jul 2026)"
+    url: "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/07/30/private-car-population-in-singapore-falls-to-lowest-since-2019-as-rental-car-numbers-hit-record-high"
+    status: read
+  N7:
+    title: "The Ken, Tribecar, Car Club and the problem of plenty (Apr 2022)"
+    url: "https://the-ken.com/sea/story/tribecar-car-club-and-the-problem-of-plenty-in-singapore-car-sharing/"
+    status: read
+  N8:
+    title: "Motorist, 2026 Singapore EV charging rates (checked Sep 2026)"
+    url: "https://www.motorist.sg/article/6317/2026-singapore-ev-charging-rates-how-much-does-it-cost"
+    status: read
+  N9:
+    title: "The Star / Straits Times, commuters call for review of car ownership policies (27 Jul 2026)"
+    url: "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/07/27/commuters-call-for-review-of-singapore-car-ownership-policies"
+    status: read
+  D1:
+    title: "SingStat Table Builder C020139, GHS 2025: employed residents by planning area and usual mode of transport to work"
+    url: "https://tablebuilder.singstat.gov.sg/table/CT/C020139"
+    status: read
+  D2:
+    title: "SingStat Table Builder C020144, GHS 2025: resident households by planning area and household size"
+    url: "https://tablebuilder.singstat.gov.sg/table/CT/C020144"
+    status: read
+  D3:
+    title: "data.gov.sg, URA Master Plan 2019 Planning Area Boundary (No Sea)"
+    url: "https://data.gov.sg/datasets/d_4765db0e87b9c86336792efe8a1f7a66/view"
+    status: read
+  D4:
+    title: "data.gov.sg, LTA Bus Stop"
+    url: "https://data.gov.sg/datasets/d_3f172c6feb3f4f92a2f47d93eed2908a/view"
+    status: read
+  D5:
+    title: "data.gov.sg, LTA MRT Station Exit"
+    url: "https://data.gov.sg/datasets/d_b39d3a0871985372d7e1637193335da5/view"
+    status: read
+  D6:
+    title: "data.gov.sg, HDB Carpark Information"
+    url: "https://data.gov.sg/datasets/d_23f946fa557947f93a8043bbef41dd09/view"
+    status: read

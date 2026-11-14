@@ -1,0 +1,92 @@
+# Operator landscape. Every figure carries a source id from sources.yaml; null = not found in
+# a citable public source ("unverified" in the generated table). Prices are published list
+# prices including GST, in SGD.
+operators:
+  - name: GetGo
+    modality: "Station-based round trip"
+    status: "Operating"
+    fleet: 3000
+    fleet_note: "3,000+ cars, as of Apr 2026 (secondary guide)"
+    locations: 1700
+    fleet_source: N5
+    price_per_hour_low: 3
+    price_per_hour_high: 14
+    price_per_km: 0.44
+    price_note: "Economy to Plus classes; fuel included; platform fee per booking"
+    platform_fee: 1.20
+    price_source: O1
+  - name: "Tribecar (incl. Car Club brand)"
+    modality: "Station-based round trip"
+    status: "Operating"
+    fleet: 1700
+    fleet_note: "1,700+ vehicles (own homepage)"
+    locations: null
+    fleet_source: O6
+    price_per_hour_low: 0.55
+    price_per_hour_high: null
+    price_per_km: null
+    price_note: "Homepage 'from' rate only; mileage charge not verified"
+    platform_fee: null
+    price_source: O6
+  - name: "Flexar (relaunch of BlueSG)"
+    modality: "One-way, station-based"
+    status: "Operating (BlueSG paused 8 Aug 2025; Flexar launched 4 May 2026)"
+    fleet: 200
+    fleet_note: "More than 200 vehicles at launch, EV and petrol"
+    locations: 100
+    fleet_source: N1
+    price_per_min_low: 0.44
+    price_per_min_high: 0.52
+    price_per_km: null
+    price_note: "Beta rates per minute (Apr 2026); post-launch rate card not verified"
+    platform_fee: null
+    price_source: N2
+  - name: "Drive lah"
+    modality: "Peer-to-peer"
+    status: "Operating"
+    fleet: null
+    fleet_note: "No fleet count published"
+    locations: null
+    fleet_source: O8
+    price_per_day_low: 63
+    price_per_day_high: 89
+    price_per_km: null
+    price_note: "Sample listings on homepage, per day"
+    platform_fee: null
+    price_source: O8
+  - name: Shariot
+    modality: "Station-based round trip"
+    status: "Paused until further notice since 31 Dec 2025"
+    fleet: null
+    fleet_note: "Not verified"
+    locations: null
+    fleet_source: N4
+    price_per_km: null
+    price_note: "Not applicable while paused"
+    platform_fee: null
+    price_source: N4
+market:
+  shared_cars_2022: {value: 4600, note: "About 4,600 shared cars, of which about 800 electric (Nov 2022)", source: M1}
+  shared_evs_2022: {value: 800, source: M1}
+  self_drive_rental_cars_mid_2026: {value: 36317, note: "All self-drive rental cars (sharing plus leasing), end-June 2026", source: N6}
+  bluesg_scrapped: {value: 790, note: "About 790 Bluecars scrapped after the pause", source: N3}
+  gazetted_car_lite_areas: {value: 16, source: M3}
+consumer:
+  case_complaints: {"2023": 127, "2024": 189, "2025": 184, period: "2023, 2024 and 2025", source: L7}
+  complaint_share_overcharging: {value: 0.27, source: M6}
+  complaint_share_damage_costs: {value: 0.18, source: M6}
+  complaint_share_refunds: {value: 0.13, source: M6}
+  getgo_excess_standard_cdw: {value: 2300, source: O3}
+  getgo_excess_enhanced_cdw: {value: 900, source: O3}
+  tribecar_excess_no_cover: {value: 6540, source: O7}
+  drivelah_excess_per_section: {value: 4000, source: O8}
+  accreditation_ack_days: {value: 3, source: L7}
+  accreditation_resolve_days: {value: 21, source: L7}
+not_found:
+  - "What car-sharing operators pay HDB or URA per lot (tender terms, reserved-lot charges)."
+  - "Any Singapore operator's utilisation, revenue per car, or audited cost breakdown."
+  - "Fleet insurance premiums and fleet financing rates for self-drive rental cars."
+  - "Whether self-drive rental cars follow a different road-tax schedule from private cars."
+  - "A true free-floating (park-anywhere) service: none was found operating in Singapore."
+  - "Household car ownership by planning area: not in the GHS 2025 tables found; car commuting share is used as a proxy."
+  - "HDB's own page with the season-parking rate table (the page opened shows no amounts); rates are taken from an operator's guide that reproduces them."

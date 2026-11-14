@@ -1,0 +1,1156 @@
+{
+  "survey": "General Household Survey 2025",
+  "n_areas": 29,
+  "n_indicators": 7,
+  "top_n": 5,
+  "normalisation": "rank",
+  "other_normalisation": "minmax",
+  "sensitivity_draws": 5000,
+  "small_sample_households": 10000,
+  "presets": {
+    "balanced": {
+      "label": "Balanced (equal weights)",
+      "top": [
+        "Choa Chu Kang",
+        "Sengkang",
+        "Toa Payoh",
+        "Woodlands",
+        "Geylang"
+      ]
+    },
+    "adoption_led": {
+      "label": "Adoption-led (transit-reliant households first)",
+      "top": [
+        "Outram",
+        "Choa Chu Kang",
+        "Geylang",
+        "Toa Payoh",
+        "Woodlands"
+      ]
+    },
+    "ownership_reduction_led": {
+      "label": "Ownership-reduction-led (car-commuting areas first)",
+      "top": [
+        "Sengkang",
+        "Choa Chu Kang",
+        "Serangoon",
+        "Punggol",
+        "Bedok"
+      ]
+    },
+    "large_family_led": {
+      "label": "Large-family-led (transport-grant idea)",
+      "top": [
+        "Choa Chu Kang",
+        "Woodlands",
+        "Jurong West",
+        "Sengkang",
+        "Sembawang"
+      ]
+    }
+  },
+  "robust_shortlist": [
+    "Choa Chu Kang",
+    "Sengkang",
+    "Toa Payoh",
+    "Woodlands"
+  ],
+  "car_lite_ranked": [
+    {
+      "planning_area": "Woodlands",
+      "precincts": [
+        "Woodlands North",
+        "Woodlands Central"
+      ],
+      "rank_p50": 5.0,
+      "rank_p5": 1.0,
+      "rank_p95": 19.0,
+      "top_share": 0.5014,
+      "small_sample": false
+    },
+    {
+      "planning_area": "Jurong West",
+      "precincts": [
+        "Jurong Innovation District"
+      ],
+      "rank_p50": 8.0,
+      "rank_p5": 2.0,
+      "rank_p95": 20.0,
+      "top_share": 0.3478,
+      "small_sample": false
+    },
+    {
+      "planning_area": "Outram",
+      "precincts": [
+        "Pearl's Hill"
+      ],
+      "rank_p50": 9.0,
+      "rank_p5": 1.0,
+      "rank_p95": 28.0,
+      "top_share": 0.3778,
+      "small_sample": true
+    },
+    {
+      "planning_area": "Bukit Merah",
+      "precincts": [
+        "Greater Southern Waterfront"
+      ],
+      "rank_p50": 11.0,
+      "rank_p5": 2.0,
+      "rank_p95": 24.0,
+      "top_share": 0.1584,
+      "small_sample": false
+    },
+    {
+      "planning_area": "Punggol",
+      "precincts": [
+        "Punggol Digital District"
+      ],
+      "rank_p50": 11.0,
+      "rank_p5": 3.0,
+      "rank_p95": 19.0,
+      "top_share": 0.1572,
+      "small_sample": false
+    },
+    {
+      "planning_area": "Bedok",
+      "precincts": [
+        "Bayshore"
+      ],
+      "rank_p50": 15.0,
+      "rank_p5": 5.0,
+      "rank_p95": 24.0,
+      "top_share": 0.0704,
+      "small_sample": false
+    },
+    {
+      "planning_area": "Kallang",
+      "precincts": [
+        "Kampong Bugis",
+        "Tanjong Rhu"
+      ],
+      "rank_p50": 15.0,
+      "rank_p5": 6.0,
+      "rank_p95": 27.0,
+      "top_share": 0.0316,
+      "small_sample": false
+    },
+    {
+      "planning_area": "Queenstown",
+      "precincts": [
+        "one-north",
+        "Ulu Pandan"
+      ],
+      "rank_p50": 20.0,
+      "rank_p5": 10.0,
+      "rank_p95": 26.0,
+      "top_share": 0.0054,
+      "small_sample": false
+    },
+    {
+      "planning_area": "Novena",
+      "precincts": [
+        "Mount Pleasant"
+      ],
+      "rank_p50": 23.0,
+      "rank_p5": 6.0,
+      "rank_p95": 27.0,
+      "top_share": 0.046,
+      "small_sample": false
+    },
+    {
+      "planning_area": "Yishun",
+      "precincts": [
+        "Springleaf"
+      ],
+      "rank_p50": 25.0,
+      "rank_p5": 15.0,
+      "rank_p95": 29.0,
+      "top_share": 0.0,
+      "small_sample": false
+    },
+    {
+      "planning_area": "Jurong East",
+      "precincts": [
+        "Jurong Lake District"
+      ],
+      "rank_p50": 26.0,
+      "rank_p5": 13.0,
+      "rank_p95": 29.0,
+      "top_share": 0.0018,
+      "small_sample": false
+    },
+    {
+      "planning_area": "Tengah",
+      "precincts": [
+        "Tengah"
+      ],
+      "rank_p50": 27.0,
+      "rank_p5": 10.0,
+      "rank_p95": 29.0,
+      "top_share": 0.028,
+      "small_sample": true
+    }
+  ],
+  "car_lite_areas_without_household_data": [
+    "Marina South"
+  ],
+  "n_car_lite_precincts": 16,
+  "areas": [
+    {
+      "planning_area": "Choa Chu Kang",
+      "indicators": {
+        "transit_commute_share": 0.620564,
+        "car_commute_share": 0.208371,
+        "large_household_share": 0.192369,
+        "households": 62900.0,
+        "rail_station_density": 1.307831,
+        "bus_stop_density": 18.963544,
+        "hdb_car_parks_per_1000_households": 1.621622
+      },
+      "small_sample": false,
+      "car_lite_precincts": [],
+      "score": {
+        "balanced": 0.714286,
+        "adoption_led": 0.741071,
+        "ownership_reduction_led": 0.671429,
+        "large_family_led": 0.741071
+      },
+      "rank": {
+        "balanced": 1,
+        "adoption_led": 2,
+        "ownership_reduction_led": 2,
+        "large_family_led": 1
+      },
+      "rank_other_normalisation": 1,
+      "top_share": 0.9022,
+      "rank_p5": 1.0,
+      "rank_p50": 2.0,
+      "rank_p95": 7.0,
+      "leave_one_out_top_count": 7
+    },
+    {
+      "planning_area": "Sengkang",
+      "indicators": {
+        "transit_commute_share": 0.607164,
+        "car_commute_share": 0.219701,
+        "large_household_share": 0.182482,
+        "households": 95900.0,
+        "rail_station_density": 1.414694,
+        "bus_stop_density": 15.373008,
+        "hdb_car_parks_per_1000_households": 1.313869
+      },
+      "small_sample": false,
+      "car_lite_precincts": [],
+      "score": {
+        "balanced": 0.663265,
+        "adoption_led": 0.65,
+        "ownership_reduction_led": 0.708929,
+        "large_family_led": 0.657143
+      },
+      "rank": {
+        "balanced": 2,
+        "adoption_led": 8,
+        "ownership_reduction_led": 1,
+        "large_family_led": 4
+      },
+      "rank_other_normalisation": 2,
+      "top_share": 0.6578,
+      "rank_p5": 1.0,
+      "rank_p50": 4.0,
+      "rank_p95": 14.0,
+      "leave_one_out_top_count": 7
+    },
+    {
+      "planning_area": "Toa Payoh",
+      "indicators": {
+        "transit_commute_share": 0.639281,
+        "car_commute_share": 0.189987,
+        "large_household_share": 0.126894,
+        "households": 52800.0,
+        "rail_station_density": 0.855746,
+        "bus_stop_density": 17.603912,
+        "hdb_car_parks_per_1000_households": 1.893939
+      },
+      "small_sample": false,
+      "car_lite_precincts": [],
+      "score": {
+        "balanced": 0.637755,
+        "adoption_led": 0.716071,
+        "ownership_reduction_led": 0.566071,
+        "large_family_led": 0.544643
+      },
+      "rank": {
+        "balanced": 3,
+        "adoption_led": 4,
+        "ownership_reduction_led": 11,
+        "large_family_led": 10
+      },
+      "rank_other_normalisation": 8,
+      "top_share": 0.6176,
+      "rank_p5": 2.0,
+      "rank_p50": 4.0,
+      "rank_p95": 17.05,
+      "leave_one_out_top_count": 7
+    },
+    {
+      "planning_area": "Woodlands",
+      "indicators": {
+        "transit_commute_share": 0.626657,
+        "car_commute_share": 0.161898,
+        "large_household_share": 0.188034,
+        "households": 81900.0,
+        "rail_station_density": 0.367323,
+        "bus_stop_density": 15.721422,
+        "hdb_car_parks_per_1000_households": 1.782662
+      },
+      "small_sample": false,
+      "car_lite_precincts": [
+        "Woodlands North",
+        "Woodlands Central"
+      ],
+      "score": {
+        "balanced": 0.632653,
+        "adoption_led": 0.701786,
+        "ownership_reduction_led": 0.4875,
+        "large_family_led": 0.726786
+      },
+      "rank": {
+        "balanced": 4,
+        "adoption_led": 5,
+        "ownership_reduction_led": 18,
+        "large_family_led": 2
+      },
+      "rank_other_normalisation": 5,
+      "top_share": 0.5014,
+      "rank_p5": 1.0,
+      "rank_p50": 5.0,
+      "rank_p95": 19.0,
+      "leave_one_out_top_count": 5
+    },
+    {
+      "planning_area": "Outram",
+      "indicators": {
+        "transit_commute_share": 0.6875,
+        "car_commute_share": 0.0625,
+        "large_household_share": 0.078431,
+        "households": 5100.0,
+        "rail_station_density": 2.913328,
+        "bus_stop_density": 19.664967,
+        "hdb_car_parks_per_1000_households": 3.137255
+      },
+      "small_sample": true,
+      "car_lite_precincts": [
+        "Pearl's Hill"
+      ],
+      "score": {
+        "balanced": 0.571429,
+        "adoption_led": 0.75,
+        "ownership_reduction_led": 0.4,
+        "large_family_led": 0.45
+      },
+      "rank": {
+        "balanced": 7,
+        "adoption_led": 1,
+        "ownership_reduction_led": 24,
+        "large_family_led": 22
+      },
+      "rank_other_normalisation": 3,
+      "top_share": 0.3778,
+      "rank_p5": 1.0,
+      "rank_p50": 9.0,
+      "rank_p95": 28.0,
+      "leave_one_out_top_count": 2
+    },
+    {
+      "planning_area": "Jurong West",
+      "indicators": {
+        "transit_commute_share": 0.614673,
+        "car_commute_share": 0.176471,
+        "large_household_share": 0.200676,
+        "households": 88700.0,
+        "rail_station_density": 0.20436,
+        "bus_stop_density": 16.757493,
+        "hdb_car_parks_per_1000_households": 1.578354
+      },
+      "small_sample": false,
+      "car_lite_precincts": [
+        "Jurong Innovation District"
+      ],
+      "score": {
+        "balanced": 0.602041,
+        "adoption_led": 0.6,
+        "ownership_reduction_led": 0.501786,
+        "large_family_led": 0.710714
+      },
+      "rank": {
+        "balanced": 6,
+        "adoption_led": 11,
+        "ownership_reduction_led": 15,
+        "large_family_led": 3
+      },
+      "rank_other_normalisation": 4,
+      "top_share": 0.3478,
+      "rank_p5": 2.0,
+      "rank_p50": 8.0,
+      "rank_p95": 20.0,
+      "leave_one_out_top_count": 3
+    },
+    {
+      "planning_area": "Geylang",
+      "indicators": {
+        "transit_commute_share": 0.643678,
+        "car_commute_share": 0.16954,
+        "large_household_share": 0.14898,
+        "households": 49000.0,
+        "rail_station_density": 0.829445,
+        "bus_stop_density": 15.966822,
+        "hdb_car_parks_per_1000_households": 1.77551
+      },
+      "small_sample": false,
+      "car_lite_precincts": [],
+      "score": {
+        "balanced": 0.607143,
+        "adoption_led": 0.716071,
+        "ownership_reduction_led": 0.485714,
+        "large_family_led": 0.576786
+      },
+      "rank": {
+        "balanced": 5,
+        "adoption_led": 3,
+        "ownership_reduction_led": 19,
+        "large_family_led": 8
+      },
+      "rank_other_normalisation": 10,
+      "top_share": 0.337,
+      "rank_p5": 4.0,
+      "rank_p50": 7.0,
+      "rank_p95": 20.0,
+      "leave_one_out_top_count": 3
+    },
+    {
+      "planning_area": "Bukit Merah",
+      "indicators": {
+        "transit_commute_share": 0.65678,
+        "car_commute_share": 0.168079,
+        "large_household_share": 0.113852,
+        "households": 52700.0,
+        "rail_station_density": 0.622364,
+        "bus_stop_density": 12.170666,
+        "hdb_car_parks_per_1000_households": 2.504744
+      },
+      "small_sample": false,
+      "car_lite_precincts": [
+        "Greater Southern Waterfront"
+      ],
+      "score": {
+        "balanced": 0.545918,
+        "adoption_led": 0.696429,
+        "ownership_reduction_led": 0.421429,
+        "large_family_led": 0.475
+      },
+      "rank": {
+        "balanced": 10,
+        "adoption_led": 6,
+        "ownership_reduction_led": 21,
+        "large_family_led": 18
+      },
+      "rank_other_normalisation": 12,
+      "top_share": 0.1584,
+      "rank_p5": 2.0,
+      "rank_p50": 11.0,
+      "rank_p95": 24.0,
+      "leave_one_out_top_count": 0
+    },
+    {
+      "planning_area": "Punggol",
+      "indicators": {
+        "transit_commute_share": 0.609467,
+        "car_commute_share": 0.208791,
+        "large_household_share": 0.145349,
+        "households": 68800.0,
+        "rail_station_density": 1.813527,
+        "bus_stop_density": 12.588009,
+        "hdb_car_parks_per_1000_households": 1.482558
+      },
+      "small_sample": false,
+      "car_lite_precincts": [
+        "Punggol Digital District"
+      ],
+      "score": {
+        "balanced": 0.566327,
+        "adoption_led": 0.601786,
+        "ownership_reduction_led": 0.605357,
+        "large_family_led": 0.501786
+      },
+      "rank": {
+        "balanced": 8,
+        "adoption_led": 10,
+        "ownership_reduction_led": 4,
+        "large_family_led": 13
+      },
+      "rank_other_normalisation": 6,
+      "top_share": 0.1572,
+      "rank_p5": 3.0,
+      "rank_p50": 11.0,
+      "rank_p95": 19.0,
+      "leave_one_out_top_count": 0
+    },
+    {
+      "planning_area": "Serangoon",
+      "indicators": {
+        "transit_commute_share": 0.532283,
+        "car_commute_share": 0.292913,
+        "large_household_share": 0.21393,
+        "households": 40200.0,
+        "rail_station_density": 0.29703,
+        "bus_stop_density": 14.257426,
+        "hdb_car_parks_per_1000_households": 1.218905
+      },
+      "small_sample": false,
+      "car_lite_precincts": [],
+      "score": {
+        "balanced": 0.505102,
+        "adoption_led": 0.360714,
+        "ownership_reduction_led": 0.617857,
+        "large_family_led": 0.557143
+      },
+      "rank": {
+        "balanced": 17,
+        "adoption_led": 22,
+        "ownership_reduction_led": 3,
+        "large_family_led": 9
+      },
+      "rank_other_normalisation": 18,
+      "top_share": 0.1374,
+      "rank_p5": 3.0,
+      "rank_p50": 15.0,
+      "rank_p95": 23.0,
+      "leave_one_out_top_count": 0
+    },
+    {
+      "planning_area": "Tampines",
+      "indicators": {
+        "transit_commute_share": 0.599766,
+        "car_commute_share": 0.201287,
+        "large_household_share": 0.175845,
+        "households": 103500.0,
+        "rail_station_density": 0.288531,
+        "bus_stop_density": 13.272421,
+        "hdb_car_parks_per_1000_households": 1.545894
+      },
+      "small_sample": false,
+      "car_lite_precincts": [],
+      "score": {
+        "balanced": 0.55102,
+        "adoption_led": 0.532143,
+        "ownership_reduction_led": 0.539286,
+        "large_family_led": 0.589286
+      },
+      "rank": {
+        "balanced": 9,
+        "adoption_led": 14,
+        "ownership_reduction_led": 14,
+        "large_family_led": 6
+      },
+      "rank_other_normalisation": 7,
+      "top_share": 0.1152,
+      "rank_p5": 4.0,
+      "rank_p50": 13.0,
+      "rank_p95": 19.0,
+      "leave_one_out_top_count": 0
+    },
+    {
+      "planning_area": "Bishan",
+      "indicators": {
+        "transit_commute_share": 0.612385,
+        "car_commute_share": 0.261468,
+        "large_household_share": 0.162791,
+        "households": 30100.0,
+        "rail_station_density": 0.525762,
+        "bus_stop_density": 13.012618,
+        "hdb_car_parks_per_1000_households": 1.727575
+      },
+      "small_sample": false,
+      "car_lite_precincts": [],
+      "score": {
+        "balanced": 0.540816,
+        "adoption_led": 0.521429,
+        "ownership_reduction_led": 0.576786,
+        "large_family_led": 0.492857
+      },
+      "rank": {
+        "balanced": 11,
+        "adoption_led": 16,
+        "ownership_reduction_led": 9,
+        "large_family_led": 16
+      },
+      "rank_other_normalisation": 15,
+      "top_share": 0.0862,
+      "rank_p5": 4.0,
+      "rank_p50": 12.0,
+      "rank_p95": 19.0,
+      "leave_one_out_top_count": 0
+    },
+    {
+      "planning_area": "Sembawang",
+      "indicators": {
+        "transit_commute_share": 0.644042,
+        "car_commute_share": 0.191554,
+        "large_household_share": 0.194667,
+        "households": 37500.0,
+        "rail_station_density": 0.158278,
+        "bus_stop_density": 11.47515,
+        "hdb_car_parks_per_1000_households": 1.626667
+      },
+      "small_sample": false,
+      "car_lite_precincts": [],
+      "score": {
+        "balanced": 0.505102,
+        "adoption_led": 0.555357,
+        "ownership_reduction_led": 0.394643,
+        "large_family_led": 0.594643
+      },
+      "rank": {
+        "balanced": 16,
+        "adoption_led": 12,
+        "ownership_reduction_led": 25,
+        "large_family_led": 5
+      },
+      "rank_other_normalisation": 19,
+      "top_share": 0.0806,
+      "rank_p5": 4.0,
+      "rank_p50": 16.0,
+      "rank_p95": 24.0,
+      "leave_one_out_top_count": 0
+    },
+    {
+      "planning_area": "Tanglin",
+      "indicators": {
+        "transit_commute_share": 0.383929,
+        "car_commute_share": 0.401786,
+        "large_household_share": 0.313253,
+        "households": 8300.0,
+        "rail_station_density": 0.529661,
+        "bus_stop_density": 6.488347,
+        "hdb_car_parks_per_1000_households": 0.120482
+      },
+      "small_sample": true,
+      "car_lite_precincts": [],
+      "score": {
+        "balanced": 0.392857,
+        "adoption_led": 0.246429,
+        "ownership_reduction_led": 0.583929,
+        "large_family_led": 0.482143
+      },
+      "rank": {
+        "balanced": 23,
+        "adoption_led": 27,
+        "ownership_reduction_led": 6,
+        "large_family_led": 17
+      },
+      "rank_other_normalisation": 28,
+      "top_share": 0.079,
+      "rank_p5": 4.0,
+      "rank_p50": 23.0,
+      "rank_p95": 29.0,
+      "leave_one_out_top_count": 0
+    },
+    {
+      "planning_area": "Bukit Panjang",
+      "indicators": {
+        "transit_commute_share": 0.601258,
+        "car_commute_share": 0.210063,
+        "large_household_share": 0.184486,
+        "households": 47700.0,
+        "rail_station_density": 1.219512,
+        "bus_stop_density": 11.308204,
+        "hdb_car_parks_per_1000_households": 1.509434
+      },
+      "small_sample": false,
+      "car_lite_precincts": [],
+      "score": {
+        "balanced": 0.540816,
+        "adoption_led": 0.544643,
+        "ownership_reduction_led": 0.580357,
+        "large_family_led": 0.576786
+      },
+      "rank": {
+        "balanced": 12,
+        "adoption_led": 13,
+        "ownership_reduction_led": 7,
+        "large_family_led": 7
+      },
+      "rank_other_normalisation": 13,
+      "top_share": 0.0786,
+      "rank_p5": 5.0,
+      "rank_p50": 13.0,
+      "rank_p95": 19.0,
+      "leave_one_out_top_count": 1
+    },
+    {
+      "planning_area": "Bedok",
+      "indicators": {
+        "transit_commute_share": 0.586545,
+        "car_commute_share": 0.229152,
+        "large_household_share": 0.169215,
+        "households": 98100.0,
+        "rail_station_density": 0.414098,
+        "bus_stop_density": 13.159106,
+        "hdb_car_parks_per_1000_households": 1.16208
+      },
+      "small_sample": false,
+      "car_lite_precincts": [
+        "Bayshore"
+      ],
+      "score": {
+        "balanced": 0.515306,
+        "adoption_led": 0.464286,
+        "ownership_reduction_led": 0.5875,
+        "large_family_led": 0.5
+      },
+      "rank": {
+        "balanced": 14,
+        "adoption_led": 17,
+        "ownership_reduction_led": 5,
+        "large_family_led": 14
+      },
+      "rank_other_normalisation": 9,
+      "top_share": 0.0704,
+      "rank_p5": 5.0,
+      "rank_p50": 15.0,
+      "rank_p95": 24.0,
+      "leave_one_out_top_count": 0
+    },
+    {
+      "planning_area": "Hougang",
+      "indicators": {
+        "transit_commute_share": 0.586261,
+        "car_commute_share": 0.234973,
+        "large_household_share": 0.176322,
+        "households": 79400.0,
+        "rail_station_density": 0.215316,
+        "bus_stop_density": 15.000359,
+        "hdb_car_parks_per_1000_households": 1.335013
+      },
+      "small_sample": false,
+      "car_lite_precincts": [],
+      "score": {
+        "balanced": 0.530612,
+        "adoption_led": 0.442857,
+        "ownership_reduction_led": 0.578571,
+        "large_family_led": 0.542857
+      },
+      "rank": {
+        "balanced": 13,
+        "adoption_led": 19,
+        "ownership_reduction_led": 8,
+        "large_family_led": 11
+      },
+      "rank_other_normalisation": 11,
+      "top_share": 0.0684,
+      "rank_p5": 5.0,
+      "rank_p50": 13.0,
+      "rank_p95": 21.0,
+      "leave_one_out_top_count": 0
+    },
+    {
+      "planning_area": "Bukit Timah",
+      "indicators": {
+        "transit_commute_share": 0.413882,
+        "car_commute_share": 0.439589,
+        "large_household_share": 0.307407,
+        "households": 27000.0,
+        "rail_station_density": 0.342564,
+        "bus_stop_density": 6.394519,
+        "hdb_car_parks_per_1000_households": 0.259259
+      },
+      "small_sample": false,
+      "car_lite_precincts": [],
+      "score": {
+        "balanced": 0.387755,
+        "adoption_led": 0.233929,
+        "ownership_reduction_led": 0.571429,
+        "large_family_led": 0.473214
+      },
+      "rank": {
+        "balanced": 24,
+        "adoption_led": 28,
+        "ownership_reduction_led": 10,
+        "large_family_led": 19
+      },
+      "rank_other_normalisation": 24,
+      "top_share": 0.0606,
+      "rank_p5": 5.0,
+      "rank_p50": 24.0,
+      "rank_p95": 28.0,
+      "leave_one_out_top_count": 0
+    },
+    {
+      "planning_area": "Novena",
+      "indicators": {
+        "transit_commute_share": 0.474048,
+        "car_commute_share": 0.318339,
+        "large_household_share": 0.227979,
+        "households": 19300.0,
+        "rail_station_density": 0.223015,
+        "bus_stop_density": 8.363069,
+        "hdb_car_parks_per_1000_households": 1.34715
+      },
+      "small_sample": false,
+      "car_lite_precincts": [
+        "Mount Pleasant"
+      ],
+      "score": {
+        "balanced": 0.408163,
+        "adoption_led": 0.260714,
+        "ownership_reduction_led": 0.546429,
+        "large_family_led": 0.496429
+      },
+      "rank": {
+        "balanced": 22,
+        "adoption_led": 25,
+        "ownership_reduction_led": 13,
+        "large_family_led": 15
+      },
+      "rank_other_normalisation": 26,
+      "top_share": 0.046,
+      "rank_p5": 6.0,
+      "rank_p50": 23.0,
+      "rank_p95": 27.0,
+      "leave_one_out_top_count": 0
+    },
+    {
+      "planning_area": "Ang Mo Kio",
+      "indicators": {
+        "transit_commute_share": 0.674912,
+        "car_commute_share": 0.175501,
+        "large_household_share": 0.130856,
+        "households": 61900.0,
+        "rail_station_density": 0.286882,
+        "bus_stop_density": 11.905616,
+        "hdb_car_parks_per_1000_households": 1.647819
+      },
+      "small_sample": false,
+      "car_lite_precincts": [],
+      "score": {
+        "balanced": 0.5,
+        "adoption_led": 0.614286,
+        "ownership_reduction_led": 0.380357,
+        "large_family_led": 0.464286
+      },
+      "rank": {
+        "balanced": 18,
+        "adoption_led": 9,
+        "ownership_reduction_led": 26,
+        "large_family_led": 20
+      },
+      "rank_other_normalisation": 17,
+      "top_share": 0.0374,
+      "rank_p5": 6.0,
+      "rank_p50": 16.0,
+      "rank_p95": 25.0,
+      "leave_one_out_top_count": 0
+    },
+    {
+      "planning_area": "Kallang",
+      "indicators": {
+        "transit_commute_share": 0.641975,
+        "car_commute_share": 0.153439,
+        "large_household_share": 0.104592,
+        "households": 39200.0,
+        "rail_station_density": 1.164822,
+        "bus_stop_density": 13.744904,
+        "hdb_car_parks_per_1000_households": 1.913265
+      },
+      "small_sample": false,
+      "car_lite_precincts": [
+        "Kampong Bugis",
+        "Tanjong Rhu"
+      ],
+      "score": {
+        "balanced": 0.505102,
+        "adoption_led": 0.653571,
+        "ownership_reduction_led": 0.378571,
+        "large_family_led": 0.428571
+      },
+      "rank": {
+        "balanced": 15,
+        "adoption_led": 7,
+        "ownership_reduction_led": 27,
+        "large_family_led": 23
+      },
+      "rank_other_normalisation": 16,
+      "top_share": 0.0316,
+      "rank_p5": 6.0,
+      "rank_p50": 15.0,
+      "rank_p95": 27.0,
+      "leave_one_out_top_count": 0
+    },
+    {
+      "planning_area": "Tengah",
+      "indicators": {
+        "transit_commute_share": 0.561404,
+        "car_commute_share": 0.298246,
+        "large_household_share": 0.09589,
+        "households": 7300.0,
+        "rail_station_density": 0.0,
+        "bus_stop_density": 5.16094,
+        "hdb_car_parks_per_1000_households": 2.739726
+      },
+      "small_sample": true,
+      "car_lite_precincts": [
+        "Tengah"
+      ],
+      "score": {
+        "balanced": 0.311224,
+        "adoption_led": 0.228571,
+        "ownership_reduction_led": 0.417857,
+        "large_family_led": 0.189286
+      },
+      "rank": {
+        "balanced": 29,
+        "adoption_led": 29,
+        "ownership_reduction_led": 22,
+        "large_family_led": 29
+      },
+      "rank_other_normalisation": 29,
+      "top_share": 0.028,
+      "rank_p5": 10.0,
+      "rank_p50": 27.0,
+      "rank_p95": 29.0,
+      "leave_one_out_top_count": 0
+    },
+    {
+      "planning_area": "Pasir Ris",
+      "indicators": {
+        "transit_commute_share": 0.539952,
+        "car_commute_share": 0.261501,
+        "large_household_share": 0.213983,
+        "households": 47200.0,
+        "rail_station_density": 0.063279,
+        "bus_stop_density": 10.694172,
+        "hdb_car_parks_per_1000_households": 1.377119
+      },
+      "small_sample": false,
+      "car_lite_precincts": [],
+      "score": {
+        "balanced": 0.423469,
+        "adoption_led": 0.296429,
+        "ownership_reduction_led": 0.496429,
+        "large_family_led": 0.532143
+      },
+      "rank": {
+        "balanced": 21,
+        "adoption_led": 23,
+        "ownership_reduction_led": 16,
+        "large_family_led": 12
+      },
+      "rank_other_normalisation": 20,
+      "top_share": 0.0156,
+      "rank_p5": 8.0,
+      "rank_p50": 21.0,
+      "rank_p95": 27.0,
+      "leave_one_out_top_count": 0
+    },
+    {
+      "planning_area": "Queenstown",
+      "indicators": {
+        "transit_commute_share": 0.618887,
+        "car_commute_share": 0.185497,
+        "large_household_share": 0.124688,
+        "households": 40100.0,
+        "rail_station_density": 0.415053,
+        "bus_stop_density": 10.330197,
+        "hdb_car_parks_per_1000_households": 2.119701
+      },
+      "small_sample": false,
+      "car_lite_precincts": [
+        "one-north",
+        "Ulu Pandan"
+      ],
+      "score": {
+        "balanced": 0.44898,
+        "adoption_led": 0.526786,
+        "ownership_reduction_led": 0.403571,
+        "large_family_led": 0.3875
+      },
+      "rank": {
+        "balanced": 20,
+        "adoption_led": 15,
+        "ownership_reduction_led": 23,
+        "large_family_led": 25
+      },
+      "rank_other_normalisation": 21,
+      "top_share": 0.0054,
+      "rank_p5": 10.0,
+      "rank_p50": 20.0,
+      "rank_p95": 26.0,
+      "leave_one_out_top_count": 0
+    },
+    {
+      "planning_area": "Jurong East",
+      "indicators": {
+        "transit_commute_share": 0.633094,
+        "car_commute_share": 0.172662,
+        "large_household_share": 0.125,
+        "households": 26400.0,
+        "rail_station_density": 0.111982,
+        "bus_stop_density": 8.230683,
+        "hdb_car_parks_per_1000_households": 2.234848
+      },
+      "small_sample": false,
+      "car_lite_precincts": [
+        "Jurong Lake District"
+      ],
+      "score": {
+        "balanced": 0.346939,
+        "adoption_led": 0.435714,
+        "ownership_reduction_led": 0.241071,
+        "large_family_led": 0.328571
+      },
+      "rank": {
+        "balanced": 27,
+        "adoption_led": 20,
+        "ownership_reduction_led": 29,
+        "large_family_led": 27
+      },
+      "rank_other_normalisation": 25,
+      "top_share": 0.0018,
+      "rank_p5": 13.0,
+      "rank_p50": 26.0,
+      "rank_p95": 29.0,
+      "leave_one_out_top_count": 0
+    },
+    {
+      "planning_area": "Marine Parade",
+      "indicators": {
+        "transit_commute_share": 0.545082,
+        "car_commute_share": 0.27459,
+        "large_household_share": 0.141304,
+        "households": 18400.0,
+        "rail_station_density": 0.652209,
+        "bus_stop_density": 9.946193,
+        "hdb_car_parks_per_1000_households": 1.141304
+      },
+      "small_sample": false,
+      "car_lite_precincts": [],
+      "score": {
+        "balanced": 0.336735,
+        "adoption_led": 0.273214,
+        "ownership_reduction_led": 0.491071,
+        "large_family_led": 0.251786
+      },
+      "rank": {
+        "balanced": 28,
+        "adoption_led": 24,
+        "ownership_reduction_led": 17,
+        "large_family_led": 28
+      },
+      "rank_other_normalisation": 27,
+      "top_share": 0.0004,
+      "rank_p5": 14.0,
+      "rank_p50": 26.0,
+      "rank_p95": 29.0,
+      "leave_one_out_top_count": 0
+    },
+    {
+      "planning_area": "Bukit Batok",
+      "indicators": {
+        "transit_commute_share": 0.599404,
+        "car_commute_share": 0.214712,
+        "large_household_share": 0.152756,
+        "households": 63500.0,
+        "rail_station_density": 0.448833,
+        "bus_stop_density": 14.901257,
+        "hdb_car_parks_per_1000_households": 1.212598
+      },
+      "small_sample": false,
+      "car_lite_precincts": [],
+      "score": {
+        "balanced": 0.494898,
+        "adoption_led": 0.460714,
+        "ownership_reduction_led": 0.546429,
+        "large_family_led": 0.45
+      },
+      "rank": {
+        "balanced": 19,
+        "adoption_led": 18,
+        "ownership_reduction_led": 12,
+        "large_family_led": 21
+      },
+      "rank_other_normalisation": 14,
+      "top_share": 0.0002,
+      "rank_p5": 9.0,
+      "rank_p50": 16.0,
+      "rank_p95": 24.0,
+      "leave_one_out_top_count": 0
+    },
+    {
+      "planning_area": "Clementi",
+      "indicators": {
+        "transit_commute_share": 0.546233,
+        "car_commute_share": 0.289384,
+        "large_household_share": 0.172152,
+        "households": 39500.0,
+        "rail_station_density": 0.105031,
+        "bus_stop_density": 11.448377,
+        "hdb_car_parks_per_1000_households": 1.21519
+      },
+      "small_sample": false,
+      "car_lite_precincts": [],
+      "score": {
+        "balanced": 0.362245,
+        "adoption_led": 0.248214,
+        "ownership_reduction_led": 0.4625,
+        "large_family_led": 0.358929
+      },
+      "rank": {
+        "balanced": 25,
+        "adoption_led": 26,
+        "ownership_reduction_led": 20,
+        "large_family_led": 26
+      },
+      "rank_other_normalisation": 23,
+      "top_share": 0.0,
+      "rank_p5": 15.0,
+      "rank_p50": 25.0,
+      "rank_p95": 28.0,
+      "leave_one_out_top_count": 0
+    },
+    {
+      "planning_area": "Yishun",
+      "indicators": {
+        "transit_commute_share": 0.618432,
+        "car_commute_share": 0.160065,
+        "large_household_share": 0.15493,
+        "households": 78100.0,
+        "rail_station_density": 0.142782,
+        "bus_stop_density": 8.519347,
+        "hdb_car_parks_per_1000_households": 1.306018
+      },
+      "small_sample": false,
+      "car_lite_precincts": [
+        "Springleaf"
+      ],
+      "score": {
+        "balanced": 0.352041,
+        "adoption_led": 0.426786,
+        "ownership_reduction_led": 0.257143,
+        "large_family_led": 0.419643
+      },
+      "rank": {
+        "balanced": 26,
+        "adoption_led": 21,
+        "ownership_reduction_led": 28,
+        "large_family_led": 24
+      },
+      "rank_other_normalisation": 22,
+      "top_share": 0.0,
+      "rank_p5": 15.0,
+      "rank_p50": 25.0,
+      "rank_p95": 29.0,
+      "leave_one_out_top_count": 0
+    }
+  ]
+}

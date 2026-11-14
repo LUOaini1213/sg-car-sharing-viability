@@ -1,0 +1,35 @@
+{
+  "n_mutants": 48,
+  "tests_collected": 77,
+  "first": {
+    "total": 48,
+    "killed": 44,
+    "survivors": [
+      {
+        "id": 36,
+        "file": "carshare/trial.py",
+        "mutation": "w[j] = 1.0"
+      },
+      {
+        "id": 39,
+        "file": "carshare/geo.py",
+        "mutation": "lon = _LON0 + de / (nu * cos1 * cos1 * cos1)"
+      },
+      {
+        "id": 42,
+        "file": "carshare/run.py",
+        "mutation": "* lev[\"coe_relief_share\"] * 1.2}"
+      },
+      {
+        "id": 46,
+        "file": "carshare/run.py",
+        "mutation": "p[name] = rng.triangular(lo, lo, hi, size=n)"
+      }
+    ]
+  },
+  "final": {
+    "total": 48,
+    "killed": 48,
+    "survivors": []
+  }
+}
