@@ -12,11 +12,12 @@ what a user-research and policy package could look like. Author: Wenjie Luo, NUS
 
 - **A new round-trip car needs about 11.7 rented hours a day to break even**
   (Monte Carlo P10-P90: 9.5 to 14.6); a one-way electric car about
-  6.0 (5.0 to 8.7). The COE is
+  6.0 (5.0 to 8.7), or
+  7.6 if the free first minutes of the operator's beta tariff continue. The COE is
   75% of the price of the round-trip car.
 - **Free dedicated lots cut the round-trip figure by 0.47 hours**, halving the COE by
   3.04.
-- **Only Choa Chu Kang ranks near the top under all 4 scoring variants tried.** The other high-ranked areas move in or out when the
+- **As a place for a trial, only Choa Chu Kang ranks near the top under all 4 scoring variants tried.** The other high-ranked areas move in or out when the
   scaling method changes or when LRT stops are not counted as rail stations.
 - **Main limits:** how operators run (prices realised, insurance, overheads, relocation) is assumed, the base case
   uses the record COE of early November, demand is not modelled, and no operator's real utilisation is public.
@@ -196,7 +197,8 @@ One-way:
 29 planning areas have household data in the General Household Survey 2025.
 Each is scored on 7 indicators (bus and rail commuting share, car commuting
 share as a proxy for car ownership, share of households with five or more persons, number of households, rail
-station density, bus stop density, HDB car parks per thousand households). Indicators are converted to percentile
+station density, bus stop density, HDB car parks per thousand households). A station with exits in more than one
+planning area counts in each of them. Indicators are converted to percentile
 ranks and combined under four weight sets; 5,000 random weight sets show how
 stable each area's place is.
 

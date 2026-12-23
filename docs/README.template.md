@@ -12,11 +12,12 @@ what a user-research and policy package could look like. Author: {{meta.json:own
 
 - **A new round-trip car needs about {{unit_economics.json:modalities.round_trip.base.breakeven_hours|.1f}} rented hours a day to break even**
   (Monte Carlo P10-P90: {{unit_economics.json:modalities.round_trip.monte_carlo.breakeven_hours.p10|.1f}} to {{unit_economics.json:modalities.round_trip.monte_carlo.breakeven_hours.p90|.1f}}); a one-way electric car about
-  {{unit_economics.json:modalities.one_way.base.breakeven_hours|.1f}} ({{unit_economics.json:modalities.one_way.monte_carlo.breakeven_hours.p10|.1f}} to {{unit_economics.json:modalities.one_way.monte_carlo.breakeven_hours.p90|.1f}}). The COE is
+  {{unit_economics.json:modalities.one_way.base.breakeven_hours|.1f}} ({{unit_economics.json:modalities.one_way.monte_carlo.breakeven_hours.p10|.1f}} to {{unit_economics.json:modalities.one_way.monte_carlo.breakeven_hours.p90|.1f}}), or
+  {{unit_economics.json:modalities.one_way.lever_by_id.free_minutes.breakeven_hours|.1f}} if the free first minutes of the operator's beta tariff continue. The COE is
   {{unit_economics.json:modalities.round_trip.base.coe_share_of_purchase|pct0}} of the price of the round-trip car.
 - **Free dedicated lots cut the round-trip figure by {{unit_economics.json:modalities.round_trip.lever_by_id.park_free.change_in_hours|abs.2f}} hours**, halving the COE by
   {{unit_economics.json:modalities.round_trip.lever_by_id.coe_relief.change_in_hours|abs.2f}}.
-- **Only {{trial_ranking.json:robust_shortlist|list}} ranks near the top under all {{trial_ranking.json:n_variants|int}} scoring variants tried.** The other high-ranked areas move in or out when the
+- **As a place for a trial, only {{trial_ranking.json:robust_shortlist|list}} ranks near the top under all {{trial_ranking.json:n_variants|int}} scoring variants tried.** The other high-ranked areas move in or out when the
   scaling method changes or when LRT stops are not counted as rail stations.
 - **Main limits:** how operators run (prices realised, insurance, overheads, relocation) is assumed, the base case
   uses the record COE of early November, demand is not modelled, and no operator's real utilisation is public.
@@ -138,7 +139,8 @@ One-way:
 {{trial_ranking.json:n_areas|int}} planning areas have household data in the {{trial_ranking.json:survey|str}}.
 Each is scored on {{trial_ranking.json:n_indicators|int}} indicators (bus and rail commuting share, car commuting
 share as a proxy for car ownership, share of households with five or more persons, number of households, rail
-station density, bus stop density, HDB car parks per thousand households). Indicators are converted to percentile
+station density, bus stop density, HDB car parks per thousand households). A station with exits in more than one
+planning area counts in each of them. Indicators are converted to percentile
 ranks and combined under four weight sets; {{trial_ranking.json:sensitivity_draws|int}} random weight sets show how
 stable each area's place is.
 

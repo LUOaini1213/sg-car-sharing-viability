@@ -5,7 +5,7 @@ indicators:
   car_commute_share: "Share of employed residents commuting by car only (GHS 2025) - proxy for car ownership"
   large_household_share: "Share of resident households with five or more persons (GHS 2025)"
   households: "Resident households (GHS 2025)"
-  rail_station_density: "MRT/LRT stations per square km"
+  rail_station_density: "MRT/LRT stations per square km; a station counts in every area that holds one of its exits"
   bus_stop_density: "Bus stops per square km"
   hdb_car_parks_per_1000_households: "HDB car parks per thousand households (places to site shared cars)"
 presets:
