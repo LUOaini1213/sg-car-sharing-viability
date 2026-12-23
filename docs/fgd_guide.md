@@ -19,7 +19,7 @@ below names the hypotheses it covers.
 |---|---|
 | Groups | Six groups of six to eight people, about ninety minutes each |
 | Segments | (1) Current frequent users; (2) lapsed users; (3) licence holders in car-free households who have never used it; (4) large families, five or more in the household, without a car; (5) one-car households considering giving up or not replacing the car; (6) caregivers of elderly or mobility-limited family members |
-| Recruitment | Screener questionnaire through grassroots and operator channels; at least two towns from the trial shortlist and one mature estate; mix of housing types; no more than one participant per household |
+| Recruitment | Screener questionnaire through grassroots and operator channels; at least two of the areas that rank high in the trial screen and one mature estate; mix of housing types; no more than one participant per household |
 | Screener items | Licence class and years held; household size and cars owned; shared-car use in the past twelve months; main mode to work; any accident or damage claim with a shared or rented car |
 | Moderation | One moderator, one note-taker; audio recorded with written consent; operators not present |
 | Language | English, with at least one Mandarin and one Malay group if recruitment shows the need |

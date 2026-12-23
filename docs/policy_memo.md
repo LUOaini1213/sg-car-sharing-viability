@@ -23,7 +23,7 @@ terms, so that living without a car is a practical choice in a car-lite Singapor
   200 vehicles after its predecessor paused and scrapped about
   790 cars; one round-trip operator has paused. No true free-floating
   service was found.
-- **The COE is the cost.** At the latest Category A premium of 139,001, the COE
+- **The COE is the cost.** At the record Category A premium of early November (139,001), the COE
   is 75% of the purchase cost of a round-trip
   car and capital is 71% of its fixed cost of
   98 a day.
@@ -36,15 +36,16 @@ terms, so that living without a car is a practical choice in a car-lite Singapor
   (5.0 to
   8.7) and hinges on rebalancing cost.
   Whether operators reach these levels is not public. Older fleets bought at lower premiums need less.
-- **Peer-to-peer offsets, it does not carry.** Under a weekend-and-holiday rule an owner recovers about
-  21% of the cost of owning the car.
+- **Peer-to-peer offsets, it does not carry.** Under the weekend-and-holiday rule an owner recovers about
+  21% of the cost of owning the car; rented out every day, which the platform found is
+  allowed to offer, 68%.
 - **Parking is a small cost lever.** Free dedicated lots cut round-trip breakeven by only
   0.47 hours a day; season parking is
   4% of fixed cost. Halving the COE premium
   for shared cars would cut it by 3.04.
 - **Trust is a documented problem.** Complaints ran at 189 and
   184 in the last two full years; opaque damage costs were
-  18% of them. Published excess runs from
+  18% of complaints in a parliamentary reply about 547 cases. Published excess runs from
   900 to
   6,540.
 
@@ -70,10 +71,11 @@ question for the wider vehicle-ownership review.
 | Year two | Evaluate: rented hours per car against the breakeven range, share of members who gave up or deferred a car, complaints per booking | Go or no-go on wider roll-out; decision on option C |
 | Year three | Scale what worked; fold the guideline into accreditation or regulation | Standards in force; exit rule for any grant |
 
-**Where to trial.** On public data, Choa Chu Kang, Sengkang, Toa Payoh, Woodlands stay in the top
+**Where to trial.** On public data, only Choa Chu Kang stays in the top
 5 of 29 planning areas in at least half of
-5,000 random weightings. Among areas containing a gazetted car-lite precinct,
-Woodlands ranks highest. For the large-family grant the leading areas are
+5,000 random weightings under all 4 scoring variants tried.
+Sengkang, Toa Payoh, Woodlands, Outram, Jurong West, Geylang do so in some. Among areas containing a gazetted car-lite precinct,
+Woodlands ranks highest in the main scoring. For the large-family grant the leading areas are
 Choa Chu Kang, Woodlands, Jurong West, Sengkang, Sembawang.
 
 ## Risks and what would change this advice

@@ -18,7 +18,7 @@ def read_table(path: Path) -> dict:
                 for r in csv.DictReader(fh)}
 
 
-def indicators(mode: dict, size: dict, access: dict) -> dict:
+def indicators(mode: dict, size: dict, access: dict, stations: str = "rail_stations") -> dict:
     """Indicator values for every planning area present in all three tables."""
     out = {}
     for area in sorted(set(mode) & set(size) & set(access) - NOT_AREAS):
@@ -30,7 +30,7 @@ def indicators(mode: dict, size: dict, access: dict) -> dict:
             "car_commute_share": m["Car Only"] / m["Total"],
             "large_household_share": sum(s[c] for c in LARGE_COLUMNS) / s["Total"],
             "households": s["Total"],
-            "rail_station_density": a["rail_stations"] / a["area_km2"],
+            "rail_station_density": a[stations] / a["area_km2"],
             "bus_stop_density": a["bus_stops"] / a["area_km2"],
             "hdb_car_parks_per_1000_households": a["hdb_car_parks"] / s["Total"] * 1000.0,
         }
@@ -89,6 +89,22 @@ def weight_sensitivity(matrix: np.ndarray, draws: int, seed: int, top_n: int) ->
             "rank_p95": np.percentile(ranks, 95, axis=0)}
 
 
+# Scoring choices that are as defensible as the main one: how indicators are scaled, and whether an
+# LRT stop counts as a rail station.
+VARIANTS = {"rank_mrt_lrt": ("rank", "rail_stations"), "minmax_mrt_lrt": ("minmax", "rail_stations"),
+            "rank_mrt": ("rank", "mrt_stations"), "minmax_mrt": ("minmax", "mrt_stations")}
+
+
+def variant_top_shares(tables: tuple, names: list[str], draws: int, seed: int, top_n: int) -> dict:
+    """Top-n share under the same random weights for each scoring variant: variant -> area -> share."""
+    out = {}
+    for key, (method, stations) in VARIANTS.items():
+        areas, matrix = score_matrix(indicators(*tables, stations=stations), names, method)
+        share = weight_sensitivity(matrix, draws, seed, top_n)["top_share"]
+        out[key] = {a: float(s) for a, s in zip(areas, share)}
+    return out
+
+
 def run(cfg: dict, data_dir: Path) -> dict:
     mode = read_table(data_dir / "ghs2025_mode_to_work.csv")
     size = read_table(data_dir / "ghs2025_household_size.csv")
@@ -103,6 +119,9 @@ def run(cfg: dict, data_dir: Path) -> dict:
         s = weighted_scores(matrix, np.array([preset["weights"][n] for n in names]))
         preset_scores[key], preset_ranks[key] = s, ranks_from_scores(s)
     sens = weight_sensitivity(matrix, cfg["sensitivity"]["draws"], cfg["sensitivity"]["seed"], top_n)
+
+    variants = variant_top_shares((mode, size, access), names, cfg["sensitivity"]["draws"],
+                                  cfg["sensitivity"]["seed"], top_n)
 
     other = "minmax" if cfg["normalisation"] == "rank" else "rank"
     _, alt = score_matrix(ind, names, other)
@@ -130,6 +149,7 @@ def run(cfg: dict, data_dir: Path) -> dict:
             "rank": {k: int(preset_ranks[k][i]) for k in cfg["presets"]},
             "rank_other_normalisation": int(alt_rank[i]),
             "top_share": float(sens["top_share"][i]),
+            "top_share_by_variant": {k: v[a] for k, v in variants.items()},
             "rank_p5": float(sens["rank_p5"][i]),
             "rank_p50": float(sens["rank_p50"][i]),
             "rank_p95": float(sens["rank_p95"][i]),
@@ -137,7 +157,9 @@ def run(cfg: dict, data_dir: Path) -> dict:
         })
     rows.sort(key=lambda r: (-r["top_share"], r["rank"]["balanced"]))
 
-    robust = [r["planning_area"] for r in rows if r["top_share"] >= 0.5]
+    robust = [r["planning_area"] for r in rows if min(r["top_share_by_variant"].values()) >= 0.5]
+    some = [r["planning_area"] for r in rows
+            if max(r["top_share_by_variant"].values()) >= 0.5 and r["planning_area"] not in robust]
     lite_rows = sorted((r for r in rows if r["car_lite_precincts"]), key=lambda r: (r["rank_p50"], -r["top_share"]))
     unscored = sorted(set(cfg["car_lite_precincts"].values()) - set(areas))
     return {
@@ -151,7 +173,9 @@ def run(cfg: dict, data_dir: Path) -> dict:
         "small_sample_households": cfg["small_sample_households"],
         "presets": {k: {"label": p["label"], "top": [areas[i] for i in (-preset_scores[k]).argsort(kind="stable")[:top_n]]}
                     for k, p in cfg["presets"].items()},
+        "n_variants": len(VARIANTS),
         "robust_shortlist": robust,
+        "shortlist_in_some_variants": some,
         "car_lite_ranked": [{"planning_area": r["planning_area"], "precincts": r["car_lite_precincts"],
                              "rank_p50": r["rank_p50"], "rank_p5": r["rank_p5"], "rank_p95": r["rank_p95"],
                              "top_share": r["top_share"], "small_sample": r["small_sample"]} for r in lite_rows],

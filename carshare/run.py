@@ -94,6 +94,8 @@ def lever_cases(costs: dict, key: str, tax: dict) -> list[dict]:
              ("park_free", "Dedicated lots provided free of charge", {"parking_per_lot_month": 0.0}, {}),
              ("coe_12m_min", "COE at its 12-month low",
               {"coe": float(costs["coe"]["cat_a_12m_min"]["value"])}, {}),
+             ("coe_dec_2026", "COE at the first December 2026 premium",
+              {"coe": float(costs["coe"]["cat_a_2026_12_first"]["value"])}, {}),
              ("coe_relief", "Hypothetical: half the COE premium rebated for shared cars",
               {"coe": float(costs["coe"]["cat_a_latest"]["value"]) * (1.0 - lev["coe_relief_share"])}, {}),
              ("hold_10y", "Keep each car for the full ten-year COE", {"hold_years": 10.0}, {})]
@@ -102,6 +104,11 @@ def lever_cases(costs: dict, key: str, tax: dict) -> list[dict]:
                       {"lots_per_car": float(lev["one_way_lots_per_car_dedicated"])}, {}))
         cases.append(("rebates_2027", "Registered in 2027: smaller VES rebate, EEAI ended",
                       {"ves_rebate": float(tax["ves_a_rebate_2027"]), "eeai": False}, {}))
+        m = costs["modalities"][key]
+        minutes = 60.0 * float(m["avg_booking_hours"]["base"])
+        paid = 1.0 - float(lev["one_way_free_minutes"]) / minutes
+        cases.append(("free_minutes", "First minutes of each booking free, as in the beta tariff",
+                      {"price_per_hour": float(m["price_per_hour"]["base"]) * paid}, {}))
     base_p = base_params(costs, key)
     base_hours = float(eco.breakeven(base_p, tax)["breakeven_hours"])
     rows = []
@@ -227,8 +234,7 @@ def compute() -> dict:
     unit = {"inputs": inputs_echo(costs),
             "modalities": {k: modality(costs, k, tax) for k in costs["modalities"]},
             "p2p": p2p(costs, tax)}
-    meta = {"owner": "Wenjie Luo", "roles": {"strategy_policy": "57421", "planning_operations": "57445"},
-            "agency": "LTA", "memo_word_limit": 1100}
+    meta = {"owner": "Wenjie Luo", "memo_word_limit": 1100}
     return {"unit_economics.json": _round(unit), "trial_ranking.json": _round(trial.run(load("trial.yaml"), ROOT / "data")),
             "landscape.json": _round(landscape()), "meta.json": meta}
 

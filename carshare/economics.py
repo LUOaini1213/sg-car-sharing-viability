@@ -151,4 +151,5 @@ def p2p_owner(q, tax, ownership_cost_per_year, road_tax_per_year):
             "days_to_cover_full": full_month / net_per_day,
             "weekend_rule_cap_days_per_month": cap_days,
             "share_of_full_cost_at_cap": cap_days * net_per_day / full_month,
+            "share_of_full_cost_every_day": DAYS_PER_YEAR / 12.0 * net_per_day / full_month,
             "platform_take_per_rented_day": q["day_price"] * q["commission_rate"]}

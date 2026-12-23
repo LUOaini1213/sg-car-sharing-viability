@@ -41,7 +41,7 @@
       "price_per_min_low": 0.44,
       "price_per_min_high": 0.52,
       "price_per_km": null,
-      "price_note": "Beta rates per minute (Apr 2026); post-launch rate card not verified",
+      "price_note": "Beta rates per minute (Apr 2026): 0.52 up to minute 20, falling to 0.44 after an hour, first five minutes free; post-launch rate card not verified",
       "platform_fee": null,
       "price_source": "N2"
     },
@@ -107,6 +107,11 @@
       "period": "2023, 2024 and 2025",
       "source": "L7"
     },
+    "pq_complaints": {
+      "value": 547,
+      "note": "Complaints against car-sharing companies in the question answered on 7 May 2026",
+      "source": "M6"
+    },
     "complaint_share_overcharging": {
       "value": 0.27,
       "source": "M6"
@@ -164,7 +169,7 @@
   "accessed": "2026-11-14",
   "sources": {
     "L1": {
-      "title": "LTA, COE bidding results 2025-2026 (PDF stamped 05/11/2026)",
+      "title": "LTA, COE bidding results 2025-2026 (PDF stamped 05/11/2026; opened again on 23 Dec 2026, then stamped 10/12/2026)",
       "url": "https://www.lta.gov.sg/content/dam/ltagov/who_we_are/statistics_and_publications/statistics/pdf/M11-COE_Results_2025_2026.pdf",
       "status": "read"
     },

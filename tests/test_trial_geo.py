@@ -19,7 +19,7 @@ def toy_tables():
                   "Combination of Rail (MRT/LRT) and/or Public Bus, with Other Modes": 50, "Car Only": 150},
             "Total": {"Total": 1}, "Others": {"Total": 1}}
     size = {"A": {"Total": 500, "5 Persons": 50, "6 or More Persons": 25}, "Total": {"Total": 1}, "Others": {"Total": 1}}
-    access = {"A": {"area_km2": 2.0, "rail_stations": 4, "bus_stops": 30, "hdb_car_parks": 10},
+    access = {"A": {"area_km2": 2.0, "rail_stations": 4, "mrt_stations": 1, "bus_stops": 30, "hdb_car_parks": 10},
               "Total": {"area_km2": 1, "rail_stations": 0, "bus_stops": 0, "hdb_car_parks": 0},
               "B": {"area_km2": 1, "rail_stations": 0, "bus_stops": 0, "hdb_car_parks": 0}}
     return mode, size, access
@@ -34,6 +34,8 @@ def test_indicators_hand_worked():
     assert a["large_household_share"] == pytest.approx(0.15)     # (50 + 25) / 500
     assert a["households"] == 500
     assert a["rail_station_density"] == pytest.approx(2.0)       # 4 / 2 km2
+    mrt_only = trial.indicators(*toy_tables(), stations="mrt_stations")["A"]
+    assert mrt_only["rail_station_density"] == pytest.approx(0.5)   # 1 / 2 km2
     assert a["bus_stop_density"] == pytest.approx(15.0)
     assert a["hdb_car_parks_per_1000_households"] == pytest.approx(20.0)   # 10 / 500 x 1000
 
@@ -103,11 +105,57 @@ def test_real_data_structure(result):
         assert [next(r for r in result["areas"] if r["rank"][key] == i)["planning_area"]
                 for i in range(1, result["top_n"] + 1)] == top
     assert sum(r["top_share"] for r in result["areas"]) == pytest.approx(result["top_n"], abs=1e-6)
-    assert result["robust_shortlist"] == [r["planning_area"] for r in result["areas"] if r["top_share"] >= 0.5]
+    # an area is "stable" only if it passes in every scoring variant, not just the main one
+    passes = {r["planning_area"]: [s >= 0.5 for s in r["top_share_by_variant"].values()] for r in result["areas"]}
+    assert all(len(p) == result["n_variants"] == 4 for p in passes.values())
+    assert result["robust_shortlist"] == [a for a, p in passes.items() if all(p)] == ["Choa Chu Kang"]
+    assert result["shortlist_in_some_variants"] == [a for a, p in passes.items() if any(p) and not all(p)]
     for r in result["areas"]:
+        assert r["top_share_by_variant"]["rank_mrt_lrt"] == r["top_share"]      # the main scoring is one of them
         assert r["rank_p5"] <= r["rank_p50"] <= r["rank_p95"]
         assert r["small_sample"] == (r["indicators"]["households"] < CFG["small_sample_households"])
         assert 0 <= r["leave_one_out_top_count"] <= result["n_indicators"]
+
+
+def test_variants_change_scaling_and_station_definition(result):
+    tables = tuple(trial.read_table(ROOT / "data" / f"{n}.csv")
+                   for n in ("ghs2025_mode_to_work", "ghs2025_household_size", "pa_access_counts"))
+    by_area = {r["planning_area"]: r["top_share_by_variant"] for r in result["areas"]}
+    names = list(CFG["indicators"])
+    sens = CFG["sensitivity"]
+    for key, method, column in (("minmax_mrt_lrt", "minmax", "rail_stations"), ("rank_mrt", "rank", "mrt_stations")):
+        areas, m = trial.score_matrix(trial.indicators(*tables, stations=column), names, method)
+        share = trial.weight_sensitivity(m, sens["draws"], sens["seed"], CFG["top_n"])["top_share"]
+        assert {a: by_area[a][key] for a in areas} == pytest.approx(dict(zip(areas, share)))
+    # 13 of Sengkang's 15 stations are LRT stops, so its place depends on counting them
+    assert by_area["Sengkang"]["rank_mrt_lrt"] > 0.5 > by_area["Sengkang"]["rank_mrt"]
+
+
+def test_station_counts_merge_interchanges():
+    names = {"CHOA CHU KANG MRT STATION", "CHOA CHU KANG LRT STATION", "SOUTH VIEW LRT STATION", "YEW TEE MRT STATION"}
+    assert fetch.station_counts(names) == (3, 2)
+    assert fetch.station_counts({"CC9", "PAYA LEBAR MRT STATION", "NE18"}) == (2, 2)
+    assert fetch.station_counts(set()) == (0, 0)
+    access = trial.read_table(ROOT / "data" / "pa_access_counts.csv")
+    assert [(access[a]["rail_stations"], access[a]["mrt_stations"]) for a in
+            ("Choa Chu Kang", "Bukit Panjang", "Punggol", "Sengkang", "Bishan")] == [(7, 3), (10, 3), (16, 2), (15, 2), (4, 4)]
+
+
+def test_retrieved_date_follows_the_raw_files(tmp_path, monkeypatch):
+    import datetime as dt
+    import os
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    f = raw / "x.json"
+    f.write_text("{}", encoding="utf-8")
+    stamp = dt.datetime(2027, 3, 4, 12).timestamp()
+    os.utime(f, (stamp, stamp))
+    monkeypatch.setattr(fetch, "DATA", tmp_path)
+    monkeypatch.setattr(fetch, "fetch", lambda raw: {})
+    monkeypatch.setattr(fetch, "table_to_csv", lambda *a: None)
+    monkeypatch.setattr(fetch, "access_counts", lambda *a: None)
+    assert fetch.main(["--raw-dir", str(raw)]) == 0
+    assert json.loads((tmp_path / "provenance.json").read_text(encoding="utf-8"))["retrieved"] == "2027-03-04"
 
 
 def test_car_lite_mapping(result):

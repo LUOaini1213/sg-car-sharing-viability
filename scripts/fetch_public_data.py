@@ -8,6 +8,7 @@ Raw files stay outside the repository; only small derived tables and their prove
 from __future__ import annotations
 
 import csv
+import datetime as dt
 import hashlib
 import json
 import sys
@@ -35,7 +36,7 @@ DATAGOV = {
 def _get(url: str) -> bytes:
     for _ in range(8):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            req = urllib.request.Request(url, headers={"User-Agent": "sg-open-data-client", "Accept": "*/*"})
             return urllib.request.urlopen(req, timeout=120).read()
         except Exception as exc:  # data.gov.sg rate-limits anonymous calls
             if "429" not in str(exc):
@@ -88,6 +89,21 @@ def table_to_csv(raw: Path, tid: str, out: Path) -> None:
             w.writerow([r["rowText"].strip()] + [_num(vals.get(k, "0")) for k in keys])
 
 
+# Two exits in the December 2026 file carry a station code where the name should be.
+STATION_CODES = {"CC9": "PAYA LEBAR", "DT18": "TELOK AYER"}
+
+
+def station_counts(names: set[str]) -> tuple[int, int]:
+    """(stations, stations with an MRT line). An MRT/LRT interchange is listed once per system; count it once."""
+    base = {}
+    for name in names:
+        key = STATION_CODES.get(name, name)
+        lrt = key.endswith(" LRT STATION")
+        key = key.removesuffix(" LRT STATION").removesuffix(" MRT STATION")
+        base[key] = base.get(key, False) or not lrt
+    return len(base), sum(base.values())
+
+
 def access_counts(raw: Path, out: Path) -> None:
     areas = json.loads((raw / "pa2019.geojson").read_text(encoding="utf-8"))["features"]
 
@@ -115,10 +131,10 @@ def access_counts(raw: Path, out: Path) -> None:
                 stats[pa]["hdb_car_parks"] += 1
     with out.open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, lineterminator="\n")
-        w.writerow(["planning_area", "area_km2", "bus_stops", "rail_stations", "hdb_car_parks"])
+        w.writerow(["planning_area", "area_km2", "bus_stops", "rail_stations", "mrt_stations", "hdb_car_parks"])
         for pa in sorted(stats):
             s = stats[pa]
-            w.writerow([pa.title(), f"{s['area_km2']:.3f}", s["bus_stops"], len(s["stations"]), s["hdb_car_parks"]])
+            w.writerow([pa.title(), f"{s['area_km2']:.3f}", s["bus_stops"], *station_counts(s["stations"]), s["hdb_car_parks"]])
 
 
 def main(argv: list[str]) -> int:
@@ -128,7 +144,9 @@ def main(argv: list[str]) -> int:
     for name, tid in SINGSTAT.items():
         table_to_csv(raw, tid, DATA / f"{name}.csv")
     access_counts(raw, DATA / "pa_access_counts.csv")
-    prov["retrieved"] = "2026-11-14" if "--stamp" not in argv else argv[argv.index("--stamp") + 1]
+    # raw files are cached between runs, so the date is that of the newest download, not a constant
+    newest = max(f.stat().st_mtime for f in raw.iterdir() if f.is_file())
+    prov["retrieved"] = dt.date.fromtimestamp(newest).isoformat()
     (DATA / "provenance.json").write_text(json.dumps(prov, indent=2) + "\n", encoding="utf-8", newline="\n")
     return 0
 

@@ -1,56 +1,56 @@
-planning_area,area_km2,bus_stops,rail_stations,hdb_car_parks
-Ang Mo Kio,13.943,166,4,102
-Bedok,21.734,286,9,114
-Bishan,7.608,99,4,52
-Boon Lay,8.283,67,0,0
-Bukit Batok,11.140,166,5,77
-Bukit Merah,14.461,176,9,132
-Bukit Panjang,9.020,102,11,72
-Bukit Timah,17.515,112,6,7
-Central Water Catchment,37.159,20,0,0
-Changi,41.470,90,1,4
-Changi Bay,1.973,1,0,0
-Choa Chu Kang,6.117,116,8,102
-Clementi,9.521,109,1,48
-Downtown Core,5.084,79,14,1
-Geylang,9.645,154,8,87
-Hougang,13.933,209,3,106
-Jurong East,17.860,147,2,59
-Jurong West,14.680,246,3,140
-Kallang,8.585,118,10,75
-Lim Chu Kang,17.495,29,0,0
-Mandai,11.767,15,0,0
-Marina East,1.844,0,0,0
-Marina South,1.630,6,2,0
-Marine Parade,6.133,61,4,21
-Museum,0.830,19,4,0
-Newton,2.069,11,1,0
-North-Eastern Islands,67.249,0,0,0
-Novena,8.968,75,2,26
-Orchard,0.958,18,3,0
-Outram,1.373,27,4,16
-Pasir Ris,15.803,169,1,65
-Paya Lebar,11.685,40,0,0
-Pioneer,12.220,130,2,0
-Punggol,9.374,118,17,102
-Queenstown,21.684,224,9,85
-River Valley,1.476,14,3,0
-Rochor,1.588,30,5,15
-Seletar,10.849,27,0,0
-Sembawang,12.636,145,2,61
-Sengkang,10.603,163,15,126
-Serangoon,10.100,144,3,49
-Simpang,8.283,0,0,0
-Singapore River,0.958,18,3,0
-Southern Islands,7.126,4,0,0
-Straits View,1.127,4,3,0
-Sungei Kadut,17.589,91,1,0
-Tampines,20.795,276,6,160
-Tanglin,7.552,49,4,1
-Tengah,7.363,38,0,20
-Toa Payoh,8.180,144,7,100
-Tuas,47.694,181,4,0
-Western Islands,45.810,0,0,0
-Western Water Catchment,69.747,75,0,0
-Woodlands,13.612,214,5,146
-Yishun,21.011,179,3,102
+planning_area,area_km2,bus_stops,rail_stations,mrt_stations,hdb_car_parks
+Ang Mo Kio,13.943,166,4,4,102
+Bedok,21.734,286,9,9,114
+Bishan,7.608,99,4,4,52
+Boon Lay,8.283,67,0,0,0
+Bukit Batok,11.140,166,5,5,77
+Bukit Merah,14.461,176,9,9,132
+Bukit Panjang,9.020,102,10,3,72
+Bukit Timah,17.515,112,6,6,7
+Central Water Catchment,37.159,20,0,0,0
+Changi,41.470,90,1,1,4
+Changi Bay,1.973,1,0,0,0
+Choa Chu Kang,6.117,116,7,3,102
+Clementi,9.521,109,1,1,48
+Downtown Core,5.084,79,14,14,1
+Geylang,9.645,154,8,8,87
+Hougang,13.933,209,3,3,106
+Jurong East,17.860,147,2,2,59
+Jurong West,14.680,246,3,3,140
+Kallang,8.585,118,10,10,75
+Lim Chu Kang,17.495,29,0,0,0
+Mandai,11.767,15,0,0,0
+Marina East,1.844,0,0,0,0
+Marina South,1.630,6,2,2,0
+Marine Parade,6.133,61,4,4,21
+Museum,0.830,19,4,4,0
+Newton,2.069,11,1,1,0
+North-Eastern Islands,67.249,0,0,0,0
+Novena,8.968,75,2,2,26
+Orchard,0.958,18,3,3,0
+Outram,1.373,27,4,4,16
+Pasir Ris,15.803,169,1,1,65
+Paya Lebar,11.685,40,0,0,0
+Pioneer,12.220,130,2,2,0
+Punggol,9.374,118,16,2,102
+Queenstown,21.684,224,9,9,85
+River Valley,1.476,14,3,3,0
+Rochor,1.588,30,5,5,15
+Seletar,10.849,27,0,0,0
+Sembawang,12.636,145,2,2,61
+Sengkang,10.603,163,15,2,126
+Serangoon,10.100,144,3,3,49
+Simpang,8.283,0,0,0,0
+Singapore River,0.958,18,3,3,0
+Southern Islands,7.126,4,0,0,0
+Straits View,1.127,4,3,3,0
+Sungei Kadut,17.589,91,1,1,0
+Tampines,20.795,276,6,6,160
+Tanglin,7.552,49,4,4,1
+Tengah,7.363,38,0,0,20
+Toa Payoh,8.180,144,7,7,100
+Tuas,47.694,181,4,4,0
+Western Islands,45.810,0,0,0,0
+Western Water Catchment,69.747,75,0,0,0
+Woodlands,13.612,214,5,5,146
+Yishun,21.011,179,3,3,102
