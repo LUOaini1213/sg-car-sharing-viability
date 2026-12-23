@@ -58,7 +58,7 @@ def _money(v) -> str:
 
 def _operator_price(o: dict) -> str:
     if "price_per_min_low" in o:
-        return f"{_money(o['price_per_min_low'])}-{_money(o['price_per_min_high'])} per minute"
+        return f"{_money(o['price_per_min_low'])}-{_money(o['price_per_min_high'])} per minute, tiered by trip length (beta tariff)"
     if "price_per_day_low" in o:
         return f"{_money(o['price_per_day_low'])}-{_money(o['price_per_day_high'])} per day"
     if o.get("price_per_hour_low") is None:
@@ -128,6 +128,16 @@ def table(name: str, res: dict) -> str:
             rows.append(f"| {r['planning_area']}{flag} | " + " | ".join(str(r["rank"][k]) for k in keys)
                         + f" | {r['top_share'] * 100:.0f}% | {r['rank_p5']:.0f}-{r['rank_p95']:.0f} | "
                         + (", ".join(r["car_lite_precincts"]) or "-") + " |")
+        return "\n".join(rows)
+    if name == "variants":
+        names = {"rank_mrt_lrt": "Percentile ranks, MRT and LRT (main)", "minmax_mrt_lrt": "Min-max, MRT and LRT",
+                 "rank_mrt": "Percentile ranks, MRT only", "minmax_mrt": "Min-max, MRT only"}
+        rows = ["| Planning area | " + " | ".join(names.values()) + " |", "|---|" + "---|" * len(names)]
+        listed = trial["robust_shortlist"] + trial["shortlist_in_some_variants"]
+        for r in (r for r in trial["areas"] if r["planning_area"] in listed):
+            flag = " (small sample)" if r["small_sample"] else ""
+            rows.append(f"| {r['planning_area']}{flag} | "
+                        + " | ".join(f"{r['top_share_by_variant'][k] * 100:.0f}%" for k in names) + " |")
         return "\n".join(rows)
     if name == "car_lite":
         rows = [f"| Planning area | Gazetted car-lite precinct(s) | Median rank | Rank P5-P95 | Top-{trial['top_n']} share |",

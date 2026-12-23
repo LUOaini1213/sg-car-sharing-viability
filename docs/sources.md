@@ -9,7 +9,7 @@ page could not be opened and the figure is treated as unverified.
 
 | ID | Source | Status |
 |---|---|---|
-| L1 | LTA, COE bidding results 2025-2026 (PDF stamped 05/11/2026). <https://www.lta.gov.sg/content/dam/ltagov/who_we_are/statistics_and_publications/statistics/pdf/M11-COE_Results_2025_2026.pdf> | figure read on the page |
+| L1 | LTA, COE bidding results 2025-2026 (PDF stamped 05/11/2026; opened again on 23 Dec 2026, then stamped 10/12/2026). <https://www.lta.gov.sg/content/dam/ltagov/who_we_are/statistics_and_publications/statistics/pdf/M11-COE_Results_2025_2026.pdf> | figure read on the page |
 | L2 | LTA OneMotoring, Tax structure for cars (updated 30 Oct 2026). <https://onemotoring.lta.gov.sg/content/onemotoring/home/buying/upfront-vehicle-costs/tax-structure.html> | figure read on the page |
 | L3 | LTA, Revision of PARF rebate schedule and cap (news release, 12 Feb 2026). <https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/2/news-releases/revision-parf-rebate-schedule-cap.html> | figure read on the page |
 | L4 | LTA, Cost for cars registered in Oct 2026 (average OMV, ARF, rebates by model). <https://www.lta.gov.sg/content/dam/ltagov/who_we_are/statistics_and_publications/statistics/pdf/M032-Car_Cost_Update.pdf> | figure read on the page |

@@ -19,6 +19,7 @@ tax:
   ves_a_rebate_2027: {value: 20000, kind: source, source: L2}
 coe:
   cat_a_latest: {value: 139001, kind: source, source: L1, note: "First November 2026 exercise (closed 4 Nov 2026), a record"}
+  cat_a_2026_12_first: {value: 128790, kind: source, source: L1, note: "First December 2026 exercise; read on 23 Dec 2026, after the study date"}
   cat_a_12m_min: {value: 102009, kind: source, source: L1, note: "First January 2026 exercise"}
   cat_a_12m_max: {value: 139001, kind: source, source: L1}
 parking:
@@ -67,7 +68,7 @@ modalities:
     power_kw: {base: 100, kind: source, source: L4}
     ves_rebate: {base: 22500, kind: source, source: L2, note: "VES band A, 2026"}
     eeai: true
-    price_per_hour: {low: 26.4, base: 28.8, high: 31.2, kind: assumption, note: "0.44-0.52 per minute beta rates (N2), mid-point as base; post-launch rates not verified"}
+    price_per_hour: {low: 26.4, base: 28.8, high: 31.2, kind: assumption, note: "0.44-0.52 per minute beta rates (N2), mid-point as base. The beta tariff is tiered by trip length and its first five minutes were free, which the base ignores (see levers); post-launch rates not verified"}
     price_per_km: {base: 0, kind: assumption, note: "Typical trips fall inside the included distance"}
     platform_fee_per_booking: {base: 0.99, kind: assumption, note: "Seen in a search snippet only"}
     km_per_rented_hour: {low: 12, base: 20, high: 28, kind: assumption}
@@ -105,6 +106,7 @@ levers:
   target_hours_per_day: [4, 6, 8, 10]
   coe_relief_share: 0.5        # hypothetical option: half of the COE premium rebated for shared cars
   one_way_lots_per_car_dedicated: 1.2
+  one_way_free_minutes: 5      # beta tariff (N2): first five minutes of a rental free
 monte_carlo:
   draws: 20000
   seed: 20261114

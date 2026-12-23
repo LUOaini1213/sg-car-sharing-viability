@@ -38,7 +38,7 @@ operators:
     price_per_min_low: 0.44
     price_per_min_high: 0.52
     price_per_km: null
-    price_note: "Beta rates per minute (Apr 2026); post-launch rate card not verified"
+    price_note: "Beta rates per minute (Apr 2026): 0.52 up to minute 20, falling to 0.44 after an hour, first five minutes free; post-launch rate card not verified"
     platform_fee: null
     price_source: N2
   - name: "Drive lah"
@@ -73,6 +73,7 @@ market:
   gazetted_car_lite_areas: {value: 16, source: M3}
 consumer:
   case_complaints: {"2023": 127, "2024": 189, "2025": 184, period: "2023, 2024 and 2025", source: L7}
+  pq_complaints: {value: 547, note: "Complaints against car-sharing companies in the question answered on 7 May 2026", source: M6}
   complaint_share_overcharging: {value: 0.27, source: M6}
   complaint_share_damage_costs: {value: 0.18, source: M6}
   complaint_share_refunds: {value: 0.13, source: M6}

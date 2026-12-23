@@ -47,5 +47,6 @@
     "url": "https://data.gov.sg/datasets/d_23f946fa557947f93a8043bbef41dd09/view",
     "raw_sha256": "43b6b4563b81afb75474a7ad50824f6ea27bbbf73b963ee3449f244ea8e2e2ac"
   },
-  "retrieved": "2026-11-14"
+  "retrieved": "2026-11-14",
+  "note": "On 2026-12-23 the rail station counts were corrected: Choa Chu Kang, Bukit Panjang and Punggol each lost one, because the MRT and LRT halves of one interchange had been counted as two stations, and the mrt_stations column was added. Station names were read from the file dated 2026-12-16, whose uncorrected counts for the four areas with LRT stations equal those first committed. Nothing else was refreshed."
 }

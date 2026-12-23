@@ -2,6 +2,7 @@
   "inputs": {
     "coe": {
       "cat_a_latest": 139001,
+      "cat_a_2026_12_first": 128790,
       "cat_a_12m_min": 102009,
       "cat_a_12m_max": 139001
     },
@@ -23,14 +24,15 @@
         10
       ],
       "coe_relief_share": 0.5,
-      "one_way_lots_per_car_dedicated": 1.2
+      "one_way_lots_per_car_dedicated": 1.2,
+      "one_way_free_minutes": 5
     },
     "monte_carlo_draws": 20000,
     "parf_first_band": 0.3,
     "parf_cap": 30000,
     "hours_per_day": 24.0,
     "n_assumptions": 46,
-    "n_sourced_inputs": 30
+    "n_sourced_inputs": 31
   },
   "modalities": {
     "round_trip": {
@@ -136,6 +138,14 @@
           "change_in_hours": -1.617311
         },
         {
+          "id": "coe_dec_2026",
+          "label": "COE at the first December 2026 premium",
+          "fixed_per_day": 94.029001,
+          "breakeven_hours": 11.216506,
+          "breakeven_utilisation": 0.467354,
+          "change_in_hours": -0.446431
+        },
+        {
           "id": "coe_relief",
           "label": "Hypothetical: half the COE premium rebated for shared cars",
           "fixed_per_day": 72.298595,
@@ -200,6 +210,14 @@
           "breakeven_hours": 10.045626,
           "breakeven_utilisation": 0.418568,
           "change_in_hours": -1.617311
+        },
+        "coe_dec_2026": {
+          "id": "coe_dec_2026",
+          "label": "COE at the first December 2026 premium",
+          "fixed_per_day": 94.029001,
+          "breakeven_hours": 11.216506,
+          "breakeven_utilisation": 0.467354,
+          "change_in_hours": -0.446431
         },
         "coe_relief": {
           "id": "coe_relief",
@@ -458,6 +476,14 @@
           "change_in_hours": -0.782014
         },
         {
+          "id": "coe_dec_2026",
+          "label": "COE at the first December 2026 premium",
+          "fixed_per_day": 100.388982,
+          "breakeven_hours": 5.790318,
+          "breakeven_utilisation": 0.241263,
+          "change_in_hours": -0.215861
+        },
+        {
           "id": "coe_relief",
           "label": "Hypothetical: half the COE premium rebated for shared cars",
           "fixed_per_day": 78.658576,
@@ -488,6 +514,14 @@
           "breakeven_hours": 6.197042,
           "breakeven_utilisation": 0.25821,
           "change_in_hours": 0.190862
+        },
+        {
+          "id": "free_minutes",
+          "label": "First minutes of each booking free, as in the beta tariff",
+          "fixed_per_day": 104.131452,
+          "breakeven_hours": 7.568021,
+          "breakeven_utilisation": 0.315334,
+          "change_in_hours": 1.561841
         }
       ],
       "lever_by_id": {
@@ -539,6 +573,14 @@
           "breakeven_utilisation": 0.217674,
           "change_in_hours": -0.782014
         },
+        "coe_dec_2026": {
+          "id": "coe_dec_2026",
+          "label": "COE at the first December 2026 premium",
+          "fixed_per_day": 100.388982,
+          "breakeven_hours": 5.790318,
+          "breakeven_utilisation": 0.241263,
+          "change_in_hours": -0.215861
+        },
         "coe_relief": {
           "id": "coe_relief",
           "label": "Hypothetical: half the COE premium rebated for shared cars",
@@ -570,6 +612,14 @@
           "breakeven_hours": 6.197042,
           "breakeven_utilisation": 0.25821,
           "change_in_hours": 0.190862
+        },
+        "free_minutes": {
+          "id": "free_minutes",
+          "label": "First minutes of each booking free, as in the beta tariff",
+          "fixed_per_day": 104.131452,
+          "breakeven_hours": 7.568021,
+          "breakeven_utilisation": 0.315334,
+          "change_in_hours": 1.561841
         }
       },
       "subsidy_per_car_year_at_hours": {
@@ -736,6 +786,7 @@
       "days_to_cover_full": 44.593735,
       "weekend_rule_cap_days_per_month": 9.583333,
       "share_of_full_cost_at_cap": 0.214903,
+      "share_of_full_cost_every_day": 0.682084,
       "platform_take_per_rented_day": 18.75,
       "ownership_capital_per_year": 21046.445852
     },

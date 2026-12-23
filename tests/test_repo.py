@@ -261,6 +261,10 @@ def test_no_secrets_or_raw_downloads_tracked():
             assert not pattern.search((ROOT / f).read_text(encoding="utf-8")), f
 
 
+def test_meta_holds_only_the_fields_the_documents_use():
+    assert set(json.loads((ROOT / "results" / "meta.json").read_text(encoding="utf-8"))) == {"owner", "memo_word_limit"}
+
+
 def test_package_runs_as_a_module(tmp_path):
     out = subprocess.run([sys.executable, "-c", "from carshare import run; print(sorted(run.compute()))"],
                          cwd=ROOT, capture_output=True, text=True)

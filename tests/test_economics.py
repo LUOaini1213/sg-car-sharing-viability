@@ -212,6 +212,7 @@ def test_p2p_owner_hand_worked():
     assert out["days_to_cover_full"] == pytest.approx(26.2)
     assert out["weekend_rule_cap_days_per_month"] == pytest.approx(115 / 12)
     assert out["share_of_full_cost_at_cap"] == pytest.approx(115 / 12 * 50 / 1310)
+    assert out["share_of_full_cost_every_day"] == pytest.approx(365 / 12 * 50 / 1310)
 
 
 # ------------------------------------------------------------------ pipeline pieces
@@ -255,8 +256,14 @@ def test_levers_move_the_right_way():
     assert rows["base"]["fixed_per_day"] - rows["park_free"]["fixed_per_day"] == pytest.approx(1440 / 365)
     assert rows["park_free"]["change_in_hours"] == pytest.approx(
         rows["park_free"]["breakeven_hours"] - rows["base"]["breakeven_hours"])
+    # December 2026 premium: between the twelve-month low and the November record
+    assert rows["coe_12m_min"]["breakeven_hours"] < rows["coe_dec_2026"]["breakeven_hours"] < rows["base"]["breakeven_hours"]
     ow = {r["id"]: r for r in run.lever_cases(COSTS, "one_way", TAX)}
     assert ow["lots_dedicated"]["breakeven_hours"] < ow["base"]["breakeven_hours"] < ow["rebates_2027"]["breakeven_hours"]
+    # five free minutes of a 36-minute booking: 28.80 x 31 / 36 = 24.80 an hour
+    free = run.base_params(COSTS, "one_way")
+    free["price_per_hour"] = 24.8
+    assert ow["free_minutes"]["breakeven_hours"] == pytest.approx(float(eco.breakeven(free, TAX)["breakeven_hours"]))
     # 2027: ARF 28,688.4 - 20,000 = 8,688.4 payable, no EEAI
     p = run.base_params(COSTS, "one_way")
     p.update({"ves_rebate": 20000.0, "eeai": False})

@@ -61,7 +61,7 @@ MUTANTS = [
     (TRIAL, 'order = (-scores).argsort(kind="stable")\n    ranks = np.empty(len(scores), dtype=int)',
      'order = scores.argsort(kind="stable")\n    ranks = np.empty(len(scores), dtype=int)'),
     (TRIAL, '"top_share": (ranks <= top_n).mean(axis=0)', '"top_share": (ranks < top_n).mean(axis=0)'),
-    (TRIAL, 'if r["top_share"] >= 0.5]', 'if r["top_share"] >= 0.05]'),
+    (TRIAL, 'min(r["top_share_by_variant"].values()) >= 0.5]', 'r["top_share"] >= 0.5]'),
     (TRIAL, 'w[j] = 0.0', 'w[j] = 1.0'),
     (GEO, 'if (yi > y) != (yj > y) and x < ', 'if (yi > y) == (yj > y) and x < '),
     (GEO, 'not any(point_in_ring(lon, lat, h) for h in rings[1:])', 'not all(point_in_ring(lon, lat, h) for h in rings[1:])'),
@@ -75,6 +75,10 @@ MUTANTS = [
     (RUN, 'p[name] = rng.triangular(lo, base, hi, size=n)', 'p[name] = rng.triangular(lo, lo, hi, size=n)'),
     (DOCS, 'return f"{v * 100:.{int(fmt[3:])}f}%"', 'return f"{v * 10:.{int(fmt[3:])}f}%"'),
     (DOCS, 'if current != out:', 'if False:'),
+    (TRIAL, '"rank_mrt": ("rank", "mrt_stations")', '"rank_mrt": ("rank", "rail_stations")'),
+    (RUN, '["base"]) * paid}', '["base"])}'),
+    (ECO, 'DAYS_PER_YEAR / 12.0 * net_per_day', '30.0 * net_per_day'),
+    ("scripts/fetch_public_data.py", 'key.removesuffix(" LRT STATION")', 'key'),
 ]
 
 
@@ -119,7 +123,7 @@ def main(argv: list[str]) -> int:
     data[key] = {"total": len(MUTANTS), "killed": len(MUTANTS) - len(survivors), "survivors": survivors}
     OUT.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"{key}: killed {len(MUTANTS) - len(survivors)} / {len(MUTANTS)}")
-    return 0
+    return 1 if survivors else 0
 
 
 if __name__ == "__main__":

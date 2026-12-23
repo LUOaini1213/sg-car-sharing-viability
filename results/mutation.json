@@ -1,6 +1,6 @@
 {
-  "n_mutants": 48,
-  "tests_collected": 77,
+  "n_mutants": 52,
+  "tests_collected": 81,
   "first": {
     "total": 48,
     "killed": 44,
@@ -28,8 +28,8 @@
     ]
   },
   "final": {
-    "total": 48,
-    "killed": 48,
+    "total": 52,
+    "killed": 52,
     "survivors": []
   }
 }

@@ -49,11 +49,17 @@
       ]
     }
   },
+  "n_variants": 4,
   "robust_shortlist": [
-    "Choa Chu Kang",
+    "Choa Chu Kang"
+  ],
+  "shortlist_in_some_variants": [
     "Sengkang",
     "Toa Payoh",
-    "Woodlands"
+    "Woodlands",
+    "Outram",
+    "Jurong West",
+    "Geylang"
   ],
   "car_lite_ranked": [
     {
@@ -65,7 +71,7 @@
       "rank_p50": 5.0,
       "rank_p5": 1.0,
       "rank_p95": 19.0,
-      "top_share": 0.5014,
+      "top_share": 0.5004,
       "small_sample": false
     },
     {
@@ -76,7 +82,7 @@
       "rank_p50": 8.0,
       "rank_p5": 2.0,
       "rank_p95": 20.0,
-      "top_share": 0.3478,
+      "top_share": 0.3482,
       "small_sample": false
     },
     {
@@ -87,19 +93,8 @@
       "rank_p50": 9.0,
       "rank_p5": 1.0,
       "rank_p95": 28.0,
-      "top_share": 0.3778,
+      "top_share": 0.3792,
       "small_sample": true
-    },
-    {
-      "planning_area": "Bukit Merah",
-      "precincts": [
-        "Greater Southern Waterfront"
-      ],
-      "rank_p50": 11.0,
-      "rank_p5": 2.0,
-      "rank_p95": 24.0,
-      "top_share": 0.1584,
-      "small_sample": false
     },
     {
       "planning_area": "Punggol",
@@ -109,7 +104,30 @@
       "rank_p50": 11.0,
       "rank_p5": 3.0,
       "rank_p95": 19.0,
-      "top_share": 0.1572,
+      "top_share": 0.1562,
+      "small_sample": false
+    },
+    {
+      "planning_area": "Bukit Merah",
+      "precincts": [
+        "Greater Southern Waterfront"
+      ],
+      "rank_p50": 11.0,
+      "rank_p5": 2.0,
+      "rank_p95": 24.0,
+      "top_share": 0.1532,
+      "small_sample": false
+    },
+    {
+      "planning_area": "Kallang",
+      "precincts": [
+        "Kampong Bugis",
+        "Tanjong Rhu"
+      ],
+      "rank_p50": 14.0,
+      "rank_p5": 5.0,
+      "rank_p95": 27.0,
+      "top_share": 0.0656,
       "small_sample": false
     },
     {
@@ -120,19 +138,7 @@
       "rank_p50": 15.0,
       "rank_p5": 5.0,
       "rank_p95": 24.0,
-      "top_share": 0.0704,
-      "small_sample": false
-    },
-    {
-      "planning_area": "Kallang",
-      "precincts": [
-        "Kampong Bugis",
-        "Tanjong Rhu"
-      ],
-      "rank_p50": 15.0,
-      "rank_p5": 6.0,
-      "rank_p95": 27.0,
-      "top_share": 0.0316,
+      "top_share": 0.0712,
       "small_sample": false
     },
     {
@@ -144,7 +150,7 @@
       "rank_p50": 20.0,
       "rank_p5": 10.0,
       "rank_p95": 26.0,
-      "top_share": 0.0054,
+      "top_share": 0.0046,
       "small_sample": false
     },
     {
@@ -155,7 +161,7 @@
       "rank_p50": 23.0,
       "rank_p5": 6.0,
       "rank_p95": 27.0,
-      "top_share": 0.046,
+      "top_share": 0.047,
       "small_sample": false
     },
     {
@@ -164,7 +170,7 @@
         "Springleaf"
       ],
       "rank_p50": 25.0,
-      "rank_p5": 15.0,
+      "rank_p5": 16.0,
       "rank_p95": 29.0,
       "top_share": 0.0,
       "small_sample": false
@@ -204,17 +210,17 @@
         "car_commute_share": 0.208371,
         "large_household_share": 0.192369,
         "households": 62900.0,
-        "rail_station_density": 1.307831,
+        "rail_station_density": 1.144352,
         "bus_stop_density": 18.963544,
         "hdb_car_parks_per_1000_households": 1.621622
       },
       "small_sample": false,
       "car_lite_precincts": [],
       "score": {
-        "balanced": 0.714286,
-        "adoption_led": 0.741071,
-        "ownership_reduction_led": 0.671429,
-        "large_family_led": 0.741071
+        "balanced": 0.709184,
+        "adoption_led": 0.733929,
+        "ownership_reduction_led": 0.664286,
+        "large_family_led": 0.7375
       },
       "rank": {
         "balanced": 1,
@@ -222,8 +228,14 @@
         "ownership_reduction_led": 2,
         "large_family_led": 1
       },
-      "rank_other_normalisation": 1,
-      "top_share": 0.9022,
+      "rank_other_normalisation": 2,
+      "top_share": 0.8938,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.8938,
+        "minmax_mrt_lrt": 0.8206,
+        "rank_mrt": 0.8034,
+        "minmax_mrt": 0.6328
+      },
       "rank_p5": 1.0,
       "rank_p50": 2.0,
       "rank_p95": 7.0,
@@ -254,8 +266,14 @@
         "ownership_reduction_led": 1,
         "large_family_led": 4
       },
-      "rank_other_normalisation": 2,
-      "top_share": 0.6578,
+      "rank_other_normalisation": 1,
+      "top_share": 0.6526,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.6526,
+        "minmax_mrt_lrt": 0.8214,
+        "rank_mrt": 0.2118,
+        "minmax_mrt": 0.4288
+      },
       "rank_p5": 1.0,
       "rank_p50": 4.0,
       "rank_p95": 14.0,
@@ -287,7 +305,13 @@
         "large_family_led": 10
       },
       "rank_other_normalisation": 8,
-      "top_share": 0.6176,
+      "top_share": 0.6154,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.6154,
+        "minmax_mrt_lrt": 0.328,
+        "rank_mrt": 0.6984,
+        "minmax_mrt": 0.4398
+      },
       "rank_p5": 2.0,
       "rank_p50": 4.0,
       "rank_p95": 17.05,
@@ -322,7 +346,13 @@
         "large_family_led": 2
       },
       "rank_other_normalisation": 5,
-      "top_share": 0.5014,
+      "top_share": 0.5004,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.5004,
+        "minmax_mrt_lrt": 0.3682,
+        "rank_mrt": 0.593,
+        "minmax_mrt": 0.5092
+      },
       "rank_p5": 1.0,
       "rank_p50": 5.0,
       "rank_p95": 19.0,
@@ -356,7 +386,13 @@
         "large_family_led": 22
       },
       "rank_other_normalisation": 3,
-      "top_share": 0.3778,
+      "top_share": 0.3792,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.3792,
+        "minmax_mrt_lrt": 0.5776,
+        "rank_mrt": 0.3762,
+        "minmax_mrt": 0.5924
+      },
       "rank_p5": 1.0,
       "rank_p50": 9.0,
       "rank_p95": 28.0,
@@ -390,7 +426,13 @@
         "large_family_led": 3
       },
       "rank_other_normalisation": 4,
-      "top_share": 0.3478,
+      "top_share": 0.3482,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.3482,
+        "minmax_mrt_lrt": 0.5264,
+        "rank_mrt": 0.3614,
+        "minmax_mrt": 0.634
+      },
       "rank_p5": 2.0,
       "rank_p50": 8.0,
       "rank_p95": 20.0,
@@ -419,14 +461,60 @@
         "balanced": 5,
         "adoption_led": 3,
         "ownership_reduction_led": 19,
-        "large_family_led": 8
+        "large_family_led": 7
       },
       "rank_other_normalisation": 10,
-      "top_share": 0.337,
+      "top_share": 0.3352,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.3352,
+        "minmax_mrt_lrt": 0.0576,
+        "rank_mrt": 0.5358,
+        "minmax_mrt": 0.2038
+      },
       "rank_p5": 4.0,
       "rank_p50": 7.0,
       "rank_p95": 20.0,
       "leave_one_out_top_count": 3
+    },
+    {
+      "planning_area": "Punggol",
+      "indicators": {
+        "transit_commute_share": 0.609467,
+        "car_commute_share": 0.208791,
+        "large_household_share": 0.145349,
+        "households": 68800.0,
+        "rail_station_density": 1.706849,
+        "bus_stop_density": 12.588009,
+        "hdb_car_parks_per_1000_households": 1.482558
+      },
+      "small_sample": false,
+      "car_lite_precincts": [
+        "Punggol Digital District"
+      ],
+      "score": {
+        "balanced": 0.566327,
+        "adoption_led": 0.601786,
+        "ownership_reduction_led": 0.605357,
+        "large_family_led": 0.501786
+      },
+      "rank": {
+        "balanced": 8,
+        "adoption_led": 10,
+        "ownership_reduction_led": 4,
+        "large_family_led": 13
+      },
+      "rank_other_normalisation": 7,
+      "top_share": 0.1562,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.1562,
+        "minmax_mrt_lrt": 0.2838,
+        "rank_mrt": 0.0,
+        "minmax_mrt": 0.0
+      },
+      "rank_p5": 3.0,
+      "rank_p50": 11.0,
+      "rank_p95": 19.0,
+      "leave_one_out_top_count": 1
     },
     {
       "planning_area": "Bukit Merah",
@@ -456,44 +544,16 @@
         "large_family_led": 18
       },
       "rank_other_normalisation": 12,
-      "top_share": 0.1584,
+      "top_share": 0.1532,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.1532,
+        "minmax_mrt_lrt": 0.1414,
+        "rank_mrt": 0.2412,
+        "minmax_mrt": 0.1918
+      },
       "rank_p5": 2.0,
       "rank_p50": 11.0,
       "rank_p95": 24.0,
-      "leave_one_out_top_count": 0
-    },
-    {
-      "planning_area": "Punggol",
-      "indicators": {
-        "transit_commute_share": 0.609467,
-        "car_commute_share": 0.208791,
-        "large_household_share": 0.145349,
-        "households": 68800.0,
-        "rail_station_density": 1.813527,
-        "bus_stop_density": 12.588009,
-        "hdb_car_parks_per_1000_households": 1.482558
-      },
-      "small_sample": false,
-      "car_lite_precincts": [
-        "Punggol Digital District"
-      ],
-      "score": {
-        "balanced": 0.566327,
-        "adoption_led": 0.601786,
-        "ownership_reduction_led": 0.605357,
-        "large_family_led": 0.501786
-      },
-      "rank": {
-        "balanced": 8,
-        "adoption_led": 10,
-        "ownership_reduction_led": 4,
-        "large_family_led": 13
-      },
-      "rank_other_normalisation": 6,
-      "top_share": 0.1572,
-      "rank_p5": 3.0,
-      "rank_p50": 11.0,
-      "rank_p95": 19.0,
       "leave_one_out_top_count": 0
     },
     {
@@ -522,7 +582,13 @@
         "large_family_led": 9
       },
       "rank_other_normalisation": 18,
-      "top_share": 0.1374,
+      "top_share": 0.1392,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.1392,
+        "minmax_mrt_lrt": 0.077,
+        "rank_mrt": 0.1674,
+        "minmax_mrt": 0.1132
+      },
       "rank_p5": 3.0,
       "rank_p50": 15.0,
       "rank_p95": 23.0,
@@ -553,8 +619,14 @@
         "ownership_reduction_led": 14,
         "large_family_led": 6
       },
-      "rank_other_normalisation": 7,
-      "top_share": 0.1152,
+      "rank_other_normalisation": 6,
+      "top_share": 0.116,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.116,
+        "minmax_mrt_lrt": 0.307,
+        "rank_mrt": 0.1376,
+        "minmax_mrt": 0.3548
+      },
       "rank_p5": 4.0,
       "rank_p50": 13.0,
       "rank_p95": 19.0,
@@ -582,11 +654,17 @@
       "rank": {
         "balanced": 11,
         "adoption_led": 16,
-        "ownership_reduction_led": 9,
+        "ownership_reduction_led": 8,
         "large_family_led": 16
       },
       "rank_other_normalisation": 15,
       "top_share": 0.0862,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.0862,
+        "minmax_mrt_lrt": 0.0214,
+        "rank_mrt": 0.1502,
+        "minmax_mrt": 0.0468
+      },
       "rank_p5": 4.0,
       "rank_p50": 12.0,
       "rank_p95": 19.0,
@@ -618,7 +696,13 @@
         "large_family_led": 5
       },
       "rank_other_normalisation": 19,
-      "top_share": 0.0806,
+      "top_share": 0.081,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.081,
+        "minmax_mrt_lrt": 0.014,
+        "rank_mrt": 0.077,
+        "minmax_mrt": 0.0174
+      },
       "rank_p5": 4.0,
       "rank_p50": 16.0,
       "rank_p95": 24.0,
@@ -650,43 +734,17 @@
         "large_family_led": 17
       },
       "rank_other_normalisation": 28,
-      "top_share": 0.079,
+      "top_share": 0.0792,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.0792,
+        "minmax_mrt_lrt": 0.109,
+        "rank_mrt": 0.1086,
+        "minmax_mrt": 0.1242
+      },
       "rank_p5": 4.0,
       "rank_p50": 23.0,
       "rank_p95": 29.0,
       "leave_one_out_top_count": 0
-    },
-    {
-      "planning_area": "Bukit Panjang",
-      "indicators": {
-        "transit_commute_share": 0.601258,
-        "car_commute_share": 0.210063,
-        "large_household_share": 0.184486,
-        "households": 47700.0,
-        "rail_station_density": 1.219512,
-        "bus_stop_density": 11.308204,
-        "hdb_car_parks_per_1000_households": 1.509434
-      },
-      "small_sample": false,
-      "car_lite_precincts": [],
-      "score": {
-        "balanced": 0.540816,
-        "adoption_led": 0.544643,
-        "ownership_reduction_led": 0.580357,
-        "large_family_led": 0.576786
-      },
-      "rank": {
-        "balanced": 12,
-        "adoption_led": 13,
-        "ownership_reduction_led": 7,
-        "large_family_led": 7
-      },
-      "rank_other_normalisation": 13,
-      "top_share": 0.0786,
-      "rank_p5": 5.0,
-      "rank_p50": 13.0,
-      "rank_p95": 19.0,
-      "leave_one_out_top_count": 1
     },
     {
       "planning_area": "Bedok",
@@ -716,7 +774,13 @@
         "large_family_led": 14
       },
       "rank_other_normalisation": 9,
-      "top_share": 0.0704,
+      "top_share": 0.0712,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.0712,
+        "minmax_mrt_lrt": 0.1634,
+        "rank_mrt": 0.105,
+        "minmax_mrt": 0.2152
+      },
       "rank_p5": 5.0,
       "rank_p50": 15.0,
       "rank_p95": 24.0,
@@ -744,14 +808,99 @@
       "rank": {
         "balanced": 13,
         "adoption_led": 19,
-        "ownership_reduction_led": 8,
+        "ownership_reduction_led": 7,
         "large_family_led": 11
       },
       "rank_other_normalisation": 11,
-      "top_share": 0.0684,
+      "top_share": 0.069,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.069,
+        "minmax_mrt_lrt": 0.0298,
+        "rank_mrt": 0.0802,
+        "minmax_mrt": 0.041
+      },
       "rank_p5": 5.0,
       "rank_p50": 13.0,
       "rank_p95": 21.0,
+      "leave_one_out_top_count": 0
+    },
+    {
+      "planning_area": "Kallang",
+      "indicators": {
+        "transit_commute_share": 0.641975,
+        "car_commute_share": 0.153439,
+        "large_household_share": 0.104592,
+        "households": 39200.0,
+        "rail_station_density": 1.164822,
+        "bus_stop_density": 13.744904,
+        "hdb_car_parks_per_1000_households": 1.913265
+      },
+      "small_sample": false,
+      "car_lite_precincts": [
+        "Kampong Bugis",
+        "Tanjong Rhu"
+      ],
+      "score": {
+        "balanced": 0.515306,
+        "adoption_led": 0.667857,
+        "ownership_reduction_led": 0.392857,
+        "large_family_led": 0.435714
+      },
+      "rank": {
+        "balanced": 15,
+        "adoption_led": 7,
+        "ownership_reduction_led": 26,
+        "large_family_led": 23
+      },
+      "rank_other_normalisation": 16,
+      "top_share": 0.0656,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.0656,
+        "minmax_mrt_lrt": 0.029,
+        "rank_mrt": 0.1042,
+        "minmax_mrt": 0.1116
+      },
+      "rank_p5": 5.0,
+      "rank_p50": 14.0,
+      "rank_p95": 27.0,
+      "leave_one_out_top_count": 0
+    },
+    {
+      "planning_area": "Bukit Panjang",
+      "indicators": {
+        "transit_commute_share": 0.601258,
+        "car_commute_share": 0.210063,
+        "large_household_share": 0.184486,
+        "households": 47700.0,
+        "rail_station_density": 1.108647,
+        "bus_stop_density": 11.308204,
+        "hdb_car_parks_per_1000_households": 1.509434
+      },
+      "small_sample": false,
+      "car_lite_precincts": [],
+      "score": {
+        "balanced": 0.535714,
+        "adoption_led": 0.5375,
+        "ownership_reduction_led": 0.573214,
+        "large_family_led": 0.573214
+      },
+      "rank": {
+        "balanced": 12,
+        "adoption_led": 13,
+        "ownership_reduction_led": 9,
+        "large_family_led": 8
+      },
+      "rank_other_normalisation": 13,
+      "top_share": 0.0614,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.0614,
+        "minmax_mrt_lrt": 0.0306,
+        "rank_mrt": 0.0,
+        "minmax_mrt": 0.0
+      },
+      "rank_p5": 5.0,
+      "rank_p50": 13.0,
+      "rank_p95": 19.0,
       "leave_one_out_top_count": 0
     },
     {
@@ -780,7 +929,13 @@
         "large_family_led": 19
       },
       "rank_other_normalisation": 24,
-      "top_share": 0.0606,
+      "top_share": 0.0614,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.0614,
+        "minmax_mrt_lrt": 0.1686,
+        "rank_mrt": 0.0798,
+        "minmax_mrt": 0.185
+      },
       "rank_p5": 5.0,
       "rank_p50": 24.0,
       "rank_p95": 28.0,
@@ -814,7 +969,13 @@
         "large_family_led": 15
       },
       "rank_other_normalisation": 26,
-      "top_share": 0.046,
+      "top_share": 0.047,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.047,
+        "minmax_mrt_lrt": 0.0314,
+        "rank_mrt": 0.0628,
+        "minmax_mrt": 0.0436
+      },
       "rank_p5": 6.0,
       "rank_p50": 23.0,
       "rank_p95": 27.0,
@@ -842,49 +1003,20 @@
       "rank": {
         "balanced": 18,
         "adoption_led": 9,
-        "ownership_reduction_led": 26,
+        "ownership_reduction_led": 27,
         "large_family_led": 20
       },
       "rank_other_normalisation": 17,
-      "top_share": 0.0374,
+      "top_share": 0.0376,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.0376,
+        "minmax_mrt_lrt": 0.032,
+        "rank_mrt": 0.0408,
+        "minmax_mrt": 0.0396
+      },
       "rank_p5": 6.0,
       "rank_p50": 16.0,
       "rank_p95": 25.0,
-      "leave_one_out_top_count": 0
-    },
-    {
-      "planning_area": "Kallang",
-      "indicators": {
-        "transit_commute_share": 0.641975,
-        "car_commute_share": 0.153439,
-        "large_household_share": 0.104592,
-        "households": 39200.0,
-        "rail_station_density": 1.164822,
-        "bus_stop_density": 13.744904,
-        "hdb_car_parks_per_1000_households": 1.913265
-      },
-      "small_sample": false,
-      "car_lite_precincts": [
-        "Kampong Bugis",
-        "Tanjong Rhu"
-      ],
-      "score": {
-        "balanced": 0.505102,
-        "adoption_led": 0.653571,
-        "ownership_reduction_led": 0.378571,
-        "large_family_led": 0.428571
-      },
-      "rank": {
-        "balanced": 15,
-        "adoption_led": 7,
-        "ownership_reduction_led": 27,
-        "large_family_led": 23
-      },
-      "rank_other_normalisation": 16,
-      "top_share": 0.0316,
-      "rank_p5": 6.0,
-      "rank_p50": 15.0,
-      "rank_p95": 27.0,
       "leave_one_out_top_count": 0
     },
     {
@@ -916,6 +1048,12 @@
       },
       "rank_other_normalisation": 29,
       "top_share": 0.028,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.028,
+        "minmax_mrt_lrt": 0.0436,
+        "rank_mrt": 0.0268,
+        "minmax_mrt": 0.049
+      },
       "rank_p5": 10.0,
       "rank_p50": 27.0,
       "rank_p95": 29.0,
@@ -947,7 +1085,13 @@
         "large_family_led": 12
       },
       "rank_other_normalisation": 20,
-      "top_share": 0.0156,
+      "top_share": 0.0158,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.0158,
+        "minmax_mrt_lrt": 0.0042,
+        "rank_mrt": 0.0178,
+        "minmax_mrt": 0.009
+      },
       "rank_p5": 8.0,
       "rank_p50": 21.0,
       "rank_p95": 27.0,
@@ -982,7 +1126,13 @@
         "large_family_led": 25
       },
       "rank_other_normalisation": 21,
-      "top_share": 0.0054,
+      "top_share": 0.0046,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.0046,
+        "minmax_mrt_lrt": 0.0046,
+        "rank_mrt": 0.0058,
+        "minmax_mrt": 0.0052
+      },
       "rank_p5": 10.0,
       "rank_p50": 20.0,
       "rank_p95": 26.0,
@@ -1017,6 +1167,12 @@
       },
       "rank_other_normalisation": 25,
       "top_share": 0.0018,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.0018,
+        "minmax_mrt_lrt": 0.0064,
+        "rank_mrt": 0.0016,
+        "minmax_mrt": 0.0066
+      },
       "rank_p5": 13.0,
       "rank_p50": 26.0,
       "rank_p95": 29.0,
@@ -1048,7 +1204,13 @@
         "large_family_led": 28
       },
       "rank_other_normalisation": 27,
-      "top_share": 0.0004,
+      "top_share": 0.0006,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.0006,
+        "minmax_mrt_lrt": 0.0,
+        "rank_mrt": 0.0062,
+        "minmax_mrt": 0.0004
+      },
       "rank_p5": 14.0,
       "rank_p50": 26.0,
       "rank_p95": 29.0,
@@ -1081,6 +1243,12 @@
       },
       "rank_other_normalisation": 14,
       "top_share": 0.0002,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.0002,
+        "minmax_mrt_lrt": 0.0,
+        "rank_mrt": 0.007,
+        "minmax_mrt": 0.0
+      },
       "rank_p5": 9.0,
       "rank_p50": 16.0,
       "rank_p95": 24.0,
@@ -1113,6 +1281,12 @@
       },
       "rank_other_normalisation": 23,
       "top_share": 0.0,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.0,
+        "minmax_mrt_lrt": 0.003,
+        "rank_mrt": 0.0,
+        "minmax_mrt": 0.0048
+      },
       "rank_p5": 15.0,
       "rank_p50": 25.0,
       "rank_p95": 28.0,
@@ -1147,7 +1321,13 @@
       },
       "rank_other_normalisation": 22,
       "top_share": 0.0,
-      "rank_p5": 15.0,
+      "top_share_by_variant": {
+        "rank_mrt_lrt": 0.0,
+        "minmax_mrt_lrt": 0.0,
+        "rank_mrt": 0.0,
+        "minmax_mrt": 0.0
+      },
+      "rank_p5": 16.0,
       "rank_p50": 25.0,
       "rank_p95": 29.0,
       "leave_one_out_top_count": 0
