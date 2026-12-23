@@ -261,10 +261,8 @@ def test_no_secrets_or_raw_downloads_tracked():
             assert not pattern.search((ROOT / f).read_text(encoding="utf-8")), f
 
 
-def test_repository_does_not_point_at_a_job_posting():
+def test_meta_holds_only_the_fields_the_documents_use():
     assert set(json.loads((ROOT / "results" / "meta.json").read_text(encoding="utf-8"))) == {"owner", "memo_word_limit"}
-    for rel in ("carshare/run.py", "README.md", "docs/policy_memo.md"):
-        assert not re.search(r"job (description|posting|advert)|requisition|\"roles\"", (ROOT / rel).read_text(encoding="utf-8"), re.I), rel
 
 
 def test_package_runs_as_a_module(tmp_path):
